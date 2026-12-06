@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00a862">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="INS Revision">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>INS Revision</title>
+<style>
+/* VOICE everyday study tool: calm, dense, exact
+   IDEA the protocol stack card you pin above your desk, each layer a chapter you can test yourself on
+   PICTURE the five-layer stack drawn as bands, each showing its topics and your live score
+   COLOUR white ground, near-black ink, signal green band and marks, mist for notes panels, red for wrong
+   TYPE Space Grotesk headings + Inter text
+   LAYOUT green band with title and stack; sticky score bar; then one section per layer: notes then questions */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a4f57,#a9bdb1);--g:light-dark(#00a862,#2fd18a);--gband:light-dark(#00a862,#0b3d27);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d5e6dc,#1f3a2b);--bad:light-dark(#c62828,#ff7a70);--badbg:light-dark(#fdecea,#3a1513);--code:light-dark(#f4f7f5,#0f1f17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px,env(safe-area-inset-left,0px));padding-bottom:max(clamp(28px,4vw,56px),env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto;line-height:1.45;margin:10px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+a{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gband);color:#fff;padding-top:max(clamp(28px,4vw,56px),calc(env(safe-area-inset-top,0px) + 20px))}
+.top .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.top h1{font-size:clamp(34px,5vw,52px)}
+.top p{margin:14px 0 0;max-width:34em;color:#e9fff4}
+.top .how{font-size:15px;color:#d3f7e4}
+.stack{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-decoration:none;color:#0b0b10;background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s}
+.layer:hover,.layer:focus-visible{transform:translateX(6px)}
+.layer b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.layer small{grid-column:1;color:#4a4f57;font-size:13px}
+.layer .sc{grid-row:1/3;grid-column:2;text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.layer .bar{grid-column:1/3;height:6px;background:#e3efe8;border-radius:3px;overflow:hidden}
+.layer .bar i{display:block;height:100%;width:0;background:#00a862}
+.layer:nth-child(1){margin-inline:0 0}
+.layer:nth-child(2){margin-inline:3% 0}
+.layer:nth-child(3){margin-inline:6% 0}
+.layer:nth-child(4){margin-inline:9% 0}
+.layer:nth-child(5){margin-inline:12% 0}
+@media(max-width:820px){.top .wrap{grid-template-columns:minmax(0,1fr)}.layer:nth-child(n){margin-inline:0}}
+</style>
+<header class="band top">
+ <div class="wrap">
+  <div>
+   <h1>Internet Systems revision</h1>
+   <p>Everything from the 60 lecture files, layer by layer, with step-by-step worked examples, three calculators that show their working, 141 new practice questions in the style of your KEATS quizzes, an exam-scope summary, plus every question from your quizzes and the full mock exam to try for real.</p>
+   <p class="how">Tick your answers, press Check, and read the explanation. Your score is kept in this browser. The answer key for every quiz you sent, and the full mock exam, is at the end.</p>
+  </div>
+  <nav class="stack" id="stack" aria-label="Sections"></nav>
+ </div>
+</header>
+
+<style>
+.bar2{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar2 .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);max-width:none}
+.links{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:6px}
+.links a:hover{background:var(--mist)}
+.tot{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;font-size:14px}
+.btn{font:600 15px Inter,sans-serif;border:1px solid var(--g);background:transparent;color:var(--g);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.fill{background:var(--g);color:#fff;border-color:var(--g)}
+.btn:focus-visible,.opt:focus-within{outline:3px solid var(--g);outline-offset:2px}
+.btn.small{padding:6px 12px;min-height:36px;font-size:14px}
+@media(min-width:900px){.links{overflow:visible;flex-wrap:wrap}}
+</style>
+<div class="bar2"><div class="wrap">
+ <div class="links" id="links"></div>
+ <span class="tot" id="tot">0 / 0</span>
+ <button class="btn small" id="reset" type="button">Reset</button>
+</div></div>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.lead{color:var(--soft);max-width:48em;margin:0 0 22px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}
+.notes>div{background:var(--mist);border-radius:12px;padding:18px 20px}
+.notes .full{grid-column:1/-1}
+.notes h3{font-size:20px;margin:0 0 8px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.notes p{margin:6px 0}
+.tip{border-left:4px solid var(--g);padding:4px 0 4px 12px;margin:10px 0}
+@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}}
+.qs h3.ph{font-size:24px;margin:34px 0 12px}
+.q{border-top:1px solid var(--line);padding:20px 0}
+.q .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--g);margin-right:6px}
+.q .kind{display:block;color:var(--soft);font-size:14px;margin:6px 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer;max-width:880px}
+.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g);flex:none}
+.opt.ok{border-color:var(--g);background:var(--mist)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.opt.miss{border-color:var(--g);border-style:dashed}
+.opt .tag{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap;padding-left:8px}
+.opt.ok .tag{color:var(--g)}.opt.no .tag{color:var(--bad)}.opt.miss .tag{color:var(--g)}
+.fb{margin-top:10px;max-width:880px;padding:12px 14px;border-radius:8px;background:var(--mist)}
+.fb b.r{color:var(--g)}.fb b.w{color:var(--bad)}
+.act{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.worked{margin-top:8px}
+.wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 26px}
+.wk{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.wk.full{grid-column:1/-1}
+.wk h3{font-size:19px;margin:0 0 6px}
+.wk p{margin:8px 0}
+.q0{color:var(--soft)}
+.steps{margin:6px 0;padding-left:22px}
+.steps li{margin:6px 0}
+.ans{font-weight:600;color:var(--g)}
+.tool{background:var(--mist);border-color:transparent}
+.tool label{font-weight:600;font-size:14px;display:block;margin:8px 0 4px}
+.tool input,.tool select{font:16px ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;max-width:420px;min-height:44px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1 1 180px}
+.wk pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.wk pre.tbl{white-space:pre;overflow-wrap:normal}
+.swipe{display:none;font-size:12px;color:var(--soft);margin:-6px 0 8px}
+.swipe.on{display:block}
+@media (max-width:560px){.wk pre.tbl{font-size:12px}}
+.tool pre.bits{font-size:13px;line-height:1.5}
+.tool .err{color:var(--bad);font-weight:600}
+@media(max-width:760px){.wkgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="main"></main>
+
+<style>
+.key details{border-top:1px solid var(--line);padding:12px 0}
+.key summary{cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;min-height:32px}
+.key td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.key td:nth-child(2){font-weight:600;min-width:9em}
+footer{color:var(--soft);font-size:14px}
+</style>
+<section class="band key" id="key"><div class="wrap">
+ <h2 style="font-size:clamp(28px,3.6vw,40px);margin-bottom:6px">Answer key: your quizzes and the mock exam</h2>
+ <p class="lead">Worked answers for every question in the screenshots and the 1 December mock exam. Where a question is ambiguous, the note says so and gives the most defensible answer.</p>
+ <div id="keys"></div>
+</div></section>
+<footer class="band"><div class="wrap">Built from your 5CCS2INS lecture slides (Module Overview to Week 11), the weekly quizzes and the mock exam. Practice questions are new, written in the same style; they are not past papers.</div></footer>
+
+<script>
+{
+const SECS=[
+{id:'net',w:`
+<div class="wk full"><h3>Toolkit: binary, AND, shifting</h3>
+<p class="q0">Every IP calculation is bit arithmetic on 32-bit numbers. These five moves solve all of them.</p>
+<ol class="steps">
+<li><b>Place values</b> of one byte: 128 64 32 16 8 4 2 1.
+<pre>10110011 = 128 + 32 + 16 + 2 + 1 = 179</pre></li>
+<li><b>Decimal to binary</b>: take away the biggest place value that fits, write 1, repeat; write 0 where it doesn't fit.
+<pre>179: 128 fits (51 left) 1
+      64 no              0
+      32 fits (19 left)  1
+      16 fits (3 left)   1
+       8 no              0
+       4 no              0
+       2 fits (1 left)   1
+       1 fits (0 left)   1   → 10110011</pre></li>
+<li><b>AND</b> keeps a bit only where both are 1. Address AND mask = network address. <b>OR</b> sets a bit if either is 1. Network OR (inverted mask) = broadcast address.
+<pre>  01011101   (93)
+& 11111000   (248)
+= 01011000   (88)</pre></li>
+<li><b>Shifting</b>: <code>x &lt;&lt; k</code> moves bits left k places (×2<sup>k</sup>), <code>x &gt;&gt; k</code> moves right (÷2<sup>k</sup>, dropping remainders). <code>1 &lt;&lt; 11 = 2048</code> is the number of addresses in a /21. A mask is all ones shifted left by the number of host bits:
+<pre>/21: host bits = 32 − 21 = 11
+mask = 11111111 11111111 11111111 11111111 &lt;&lt; 11
+     = 11111111 11111111 11111000 00000000 = 255.255.248.0</pre></li>
+<li><b>Partial mask byte</b> with k ones = 256 − 2<sup>8−k</sup>: k = 1…8 gives 128, 192, 224, 240, 248, 252, 254, 255. The <b>block size</b> in that byte is 256 − mask byte (= 2<sup>8−k</sup>).</li>
+</ol></div>
+
+<div class="wk"><h3>Subnet in the third byte</h3>
+<p class="q0">172.16.93.140/21: mask, network, broadcast, host range, host count.</p>
+<ol class="steps">
+<li>21 = 8 + 8 + 5, so bytes 1–2 are 255, byte 3 has 5 ones, byte 4 is 0. Mask = <b>255.255.248.0</b>.</li>
+<li>The "interesting" byte is the third. Block size = 256 − 248 = <b>8</b>, so networks start at 0, 8, 16 … 80, 88, 96 …</li>
+<li>Largest multiple of 8 not above 93 is 88 (check: 93 AND 248 = 88). Bytes before it are copied, bytes after become 0. Network = <b>172.16.88.0</b>.</li>
+<li>Broadcast: last address before the next block (96): third byte 88 + 8 − 1 = 95, last byte 255. Broadcast = <b>172.16.95.255</b>.</li>
+<li>Hosts: 172.16.88.1 to 172.16.95.254. Count = 2<sup>11</sup> − 2 = <b>2046</b>.</li>
+</ol></div>
+
+<div class="wk"><h3>Subnet in the last byte</h3>
+<p class="q0">192.168.10.77/27.</p>
+<ol class="steps">
+<li>27 = 24 + 3: mask 255.255.255.<b>224</b> (three ones: 128+64+32).</li>
+<li>Block size 256 − 224 = 32: networks at .0, .32, .64, .96 …</li>
+<li>77 falls in the block starting at 64:
+<pre>  01001101  (77)
+& 11100000  (224)
+= 01000000  (64)</pre></li>
+<li>Network <b>192.168.10.64</b>, broadcast <b>.95</b>, hosts .65–.94, count 2<sup>5</sup> − 2 = <b>30</b>.</li>
+</ol></div>
+
+<div class="wk"><h3>Does a route match? Longest prefix wins</h3>
+<p class="q0">Destination 135.167.135.60 against the mock-exam table.</p>
+<ol class="steps">
+<li>line2 135.167.168.0 / 255.255.252.0: 135 AND 252 = 132 ≠ 168. <b>No.</b></li>
+<li>line3 135.167.134.0 / 255.255.254.0:
+<pre>  10000111  (135)
+& 11111110  (254)
+= 10000110  (134)  ✓ matches 134</pre><b>Yes</b>, prefix /23.</li>
+<li>line4 135.167.0.0 / 255.255.0.0: first two bytes match. <b>Yes</b>, /16.</li>
+<li>line1 0.0.0.0/0 always matches (default), /0.</li>
+<li>Longest prefix among matches: /23 → <b>line3</b>, next hop <b>10.0.180.12</b>, interface eth22.</li>
+</ol></div>
+
+<div class="wk"><h3>Smallest network for N hosts</h3>
+<p class="q0">A LAN needs 500 hosts. Which prefix?</p>
+<ol class="steps">
+<li>Find the smallest h with 2<sup>h</sup> − 2 ≥ 500: 2<sup>8</sup> − 2 = 254 (too small), 2<sup>9</sup> − 2 = 510 ✓. So h = 9 host bits.</li>
+<li>Prefix = 32 − 9 = <b>/23</b>, mask 255.255.254.0.</li>
+<li>For 60 hosts: 2<sup>6</sup> − 2 = 62 ✓ → /26 (255.255.255.192).</li>
+</ol></div>
+
+<div class="wk full"><h3>Fragmentation: the full table</h3>
+<p class="q0">A 4000-byte datagram (20-byte header) crosses a link with MTU 1500. List the fragments.</p>
+<ol class="steps">
+<li>Data to carry = 4000 − 20 = <b>3980</b> bytes.</li>
+<li>Room per fragment = 1500 − 20 = 1480. Round down to a multiple of 8: 1480 ÷ 8 = 185 exactly, so <b>1480</b>.</li>
+<li>Fragments = ⌈3980 ÷ 1480⌉ = ⌈2.69⌉ = <b>3</b>: 1480 + 1480 + 1020.</li>
+<li>Offset field = data start ÷ 8. MF = 1 on all but the last.</li>
+</ol>
+<div class="scroll"><table><tr><th>Fragment</th><th>Data bytes</th><th>Data starts at</th><th>Offset field</th><th>MF</th><th>Total length</th></tr>
+<tr><td>1</td><td>1480</td><td>0</td><td>0</td><td>1</td><td>1500</td></tr>
+<tr><td>2</td><td>1480</td><td>1480</td><td>185</td><td>1</td><td>1500</td></tr>
+<tr><td>3</td><td>1020</td><td>2960</td><td>370</td><td>0</td><td>1040</td></tr></table></div>
+<p>With rounding: 1208 bytes, MTU 524. Data 1188; room 504 (504 ÷ 8 = 63 ✓); fragments 504, 504, 180; offsets 0, 63, 126; <b>3</b> fragments. If the room were 506 you would drop to 504, because every non-final fragment must hold a multiple of 8.</p>
+<p class="ans">Common slip: dividing the whole datagram by the MTU forgets that each fragment needs its own 20-byte header.</p></div>
+
+<div class="wk tool full"><h3>Try it: subnet calculator</h3>
+<label for="subIn">Address with prefix</label>
+<input id="subIn" value="172.16.93.140/21" autocomplete="off" spellcheck="false">
+<div id="subOut"></div></div>
+
+<div class="wk tool full"><h3>Try it: fragmentation calculator</h3>
+<div class="row"><div><label for="frL">Datagram total length (bytes, incl. 20-byte header)</label><input id="frL" type="number" inputmode="numeric" value="4000"></div>
+<div><label for="frM">MTU (bytes)</label><input id="frM" type="number" inputmode="numeric" value="1500"></div></div>
+<div id="frOut"></div></div>
+`,name:'Network layer',sub:'IP addressing, routing, fragmentation, ICMP',lead:'IP routes independent datagrams between network interfaces, best effort and with no delivery guarantee.',notes:`
+<div><h3>IPv4 addresses</h3><ul>
+<li>32 bits, dotted notation, four bytes 0–255. A device can have several addresses.</li>
+<li><code>a.b.c.d/n</code>: first <b>n</b> bits are the network prefix, the other 32−n the host suffix.</li>
+<li>Addresses in the network: <b>2<sup>32−n</sup></b>. Usable hosts: <b>2<sup>32−n</sup> − 2</b> (network address = host bits all 0; broadcast = host bits all 1).</li>
+<li>Special: <code>127.0.0.0/8</code> loopback (127.0.0.1), <code>10.0.0.0/8</code> and <code>192.168.0.0/16</code> private, <code>255.255.255.255</code> broadcast. NAT lets private addresses reach the Internet.</li>
+<li>IPv6: 128 bits, eight groups of four hex digits, e.g. <code>fe80::227e:fd2e:3eea:b64</code>; 64-bit prefix + 64-bit interface ID.</li>
+<li>MAC address: 48 bits, six hex pairs, burned into the network card, used only at the physical layer.</li>
+</ul></div>
+<div><h3>Working out a subnet mask</h3>
+<p>Write n ones then zeros, split into bytes. Each byte: 8 ones = 255; partial byte values are 128, 192, 224, 240, 248, 252, 254.</p>
+<table><tr><th>Prefix</th><th>Mask</th><th>Usable hosts</th></tr>
+<tr><td>/8</td><td>255.0.0.0</td><td>16,777,214</td></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td>65,534</td></tr>
+<tr><td>/21</td><td>255.255.248.0</td><td>2,046</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td>1,022</td></tr>
+<tr><td>/23</td><td>255.255.254.0</td><td>510</td></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr></table>
+<p class="tip">The mask never contains the address's own bytes. For <code>155.220.174.225/22</code> the mask is <code>255.255.252.0</code>; the network is 155.220.172.0.</p></div>
+<div><h3>IP datagram header</h3><ul>
+<li>Header is <b>20 bytes minimum</b> (plus up to 40 bytes of options). Total Length is 16 bits, so a datagram is at most <b>65,535 bytes</b>.</li>
+<li>Holds source and destination address, Total Length, <b>Protocol</b> (what the payload is: 6 TCP, 17 UDP, 1 ICMP), TTL, fragmentation fields.</li>
+<li>Encapsulation: transport-layer segments go inside IP datagrams, which go inside link-layer frames.</li>
+</ul></div>
+<div><h3>Routing and forwarding</h3><ul>
+<li>A routing table row: Destination, Gateway (next hop), Genmask, Flags, Iface. Flag U = up, G = via gateway, H = host route.</li>
+<li>Forwarding algorithm: if TTL ≤ 1, discard and send ICMP Time Exceeded. Else use an exact host match; else the matching network entry with the <b>longest prefix</b>; else the default <code>0.0.0.0</code> route. Forward with TTL−1. No route at all: ICMP Destination Unreachable.</li>
+<li>To match: AND the destination with each Genmask and compare with Destination.</li>
+<li>Routing protocols keep tables up to date: inside a domain RIP, OSPF, IS-IS (shortest path); between domains BGP (handles policy and politics).</li>
+</ul></div>
+<div><h3>TTL</h3><ul>
+<li>Time To Live is <b>not a time</b>: an 8-bit hop counter (0–255) decremented at every router, so packets caught in a routing loop die.</li>
+<li>Traceroute sends UDP probes with TTL 1, 2, 3…; each router that drops one replies ICMP Time Exceeded, revealing the path. The destination replies Port/Host Unreachable.</li>
+</ul></div>
+<div><h3>Fragmentation</h3><ul>
+<li>Each link has an MTU (Ethernet 1500 bytes). A larger datagram is split; any router may fragment, even a fragment.</li>
+<li>Every fragment gets its own 20-byte header. Fragment data must be a <b>multiple of 8 bytes</b> (except the last). MF flag = 1 on all but the last; the offset says where data belongs.</li>
+<li>Only the <b>destination</b> reassembles (fragments can take different routes). IP cannot request a missing fragment: the whole datagram is lost.</li>
+</ul>
+<p class="tip">Count fragments: data = datagram − 20. Per fragment: (MTU − 20) rounded down to a multiple of 8. Fragments = data ÷ that, rounded up. 1208 bytes, MTU 524: 1188 ÷ 504 → 3.</p></div>
+<div><h3>ICMP, ping, round-trip times</h3><ul>
+<li>ICMP errors: Destination Unreachable, Time Exceeded. Queries: Echo request/reply (ping), Timestamp request/reply.</li>
+<li>Ping RTT, roughly: <b>&lt;0.1 ms</b> localhost; <b>~1 ms</b> same LAN; <b>10–40 ms</b> same country; <b>100 ms+</b> intercontinental.</li>
+</ul></div>
+<div><h3>Cross-cutting view of IP</h3><ul>
+<li>Connectionless, best-effort, unreliable: packets can be lost, corrupted, duplicated or reordered, with no notice.</li>
+<li>No security originally; IPsec adds it (mandatory feature in IPv6, used for VPNs). Attacks: spoofing, DoS, routing attacks.</li>
+<li>IANA manages the address space and delegates blocks to Regional Internet Registries (RIPE NCC for Europe), which delegate to ISPs. DHCP hands out addresses dynamically.</li>
+</ul></div><div class="full"><h3>Also worth knowing (from other revision sources)</h3><ul>
+<li><b>Binary to decimal</b> (listed as not assessed, but it shows up in practice papers): add the place values 128, 64, 32, 16, 8, 4, 2, 1. 10110011 = 128+32+16+2+1 = 179.</li>
+<li><b>Fragment Offset</b> is counted in 8-byte units: offset field = byte position of the fragment's data ÷ 8. That is why every fragment except the last carries a multiple of 8 bytes. Data starting at byte 4440 → offset 555.</li>
+<li><b>Distance-vector routing</b> (RIP): each router tells only its neighbours its whole table of distances; built on Bellman–Ford relaxation. Slow to converge, "count to infinity". <b>Link-state routing</b> (OSPF, IS-IS): each router floods the state of its own links to everyone, so all build the full map and run Dijkstra.</li>
+<li>Dijkstra needs non-negative edge weights. Bellman–Ford is slower (O(V·E)) but handles negative weights and detects negative cycles. The algorithms themselves are marked not assessed; what each protocol exchanges is.</li>
+</ul></div>`},
+{id:'tcp',w:`
+<div class="wk full"><h3>A complete session, both directions</h3>
+<p class="q0">Client ISN 1000, server ISN 5000. The client sends a 200-byte request; the server answers with 1460 + 540 bytes; the client closes.</p>
+<pre>#   dir    flags     seq    ack    bytes carried
+1   C→S    SYN       1000   –      (uses 1000)
+2   S→C    SYN,ACK   5000   1001   (uses 5000)
+3   C→S    ACK       1001   5001   –
+4   C→S    ACK+data  1001   5001   1001–1200   (200 B)
+5   S→C    ACK+data  5001   1201   5001–6460   (1460 B)
+6   S→C    ACK+data  6461   1201   6461–7000   (540 B)
+7   C→S    ACK       1201   7001   –
+8   C→S    FIN,ACK   1201   7001   (uses 1201)
+9   S→C    ACK       7001   1202   –
+10  S→C    FIN,ACK   7001   1202   (uses 7001)
+11  C→S    ACK       1202   7002   –</pre>
+<ol class="steps">
+<li>Your seq only moves when you send something that uses numbers: SYN or FIN (1 each) or data (1 per byte). Pure ACKs (lines 3, 7, 9, 11) don't move it.</li>
+<li>Your ack = the other side's next expected number = their last seq used + 1.</li>
+<li>Segment 5 also acknowledges the request (ack 1201), so a separate ACK isn't needed: piggybacking.</li>
+<li>Next seq after data = seq + length (5001 + 1460 = 6461).</li>
+</ol></div>
+
+<div class="wk"><h3>Counting bytes</h3>
+<ol class="steps">
+<li>Bytes indexed <i>a</i>–<i>b</i>: length = b − a + 1. 15680–15971 = 292 bytes, ACK = 15972.</li>
+<li>First data seq F, final ACK A: bytes received = A − F. 1,234,567,890 → 4,234,567,891 gives 3,000,000,001.</li>
+<li>Segment seq S of L bytes: ACK = S + L. Seq 4,234,567,891 with 1000 bytes → ACK 4,234,568,891.</li>
+</ol></div>
+
+<div class="wk"><h3>A lost segment, step by step</h3>
+<p class="q0">1000-byte segments at 1000, 2000, 3000, 4000, 5000; 2000 is lost.</p>
+<div class="scroll"><table><tr><th>Arrives</th><th>Receiver sends</th><th>Why</th></tr>
+<tr><td>1000</td><td>ACK 2000</td><td>normal</td></tr>
+<tr><td>3000</td><td>ACK 2000</td><td>gap, dup 1</td></tr>
+<tr><td>4000</td><td>ACK 2000</td><td>dup 2</td></tr>
+<tr><td>5000</td><td>ACK 2000</td><td>dup 3 → fast retransmit</td></tr>
+<tr><td>2000 (resent)</td><td>ACK 6000</td><td>gap filled; 3000–5000 were buffered</td></tr></table></div>
+<p>Without three duplicates (for example, if it was the last segment), the sender waits for its timeout and resends.</p></div>
+
+<div class="wk"><h3>Flow control in numbers</h3>
+<p class="q0">Receive buffer 4000 bytes. The last ACK was 3001 with WIN 4000.</p>
+<ol class="steps">
+<li>Sender may send 3001 up to 3001 + 4000 − 1 = <b>7000</b>.</li>
+<li>It sends all 4000; the app has read nothing: receiver replies <b>ACK 7001, WIN 0</b>. Sender stops.</li>
+<li>The app reads 1500 bytes: receiver sends <b>ACK 7001, WIN 1500</b> (same ACK, new window). Sender may send 7001–8500.</li>
+<li>If that update were lost, the persist timer makes the sender probe with 1 byte to get a fresh window.</li>
+</ol></div>
+
+<div class="wk"><h3>MSS, MTU and headers</h3>
+<ol class="steps">
+<li>Ethernet frame payload (MTU) = 1500.</li>
+<li>Minus IPv4 header 20 = 1480 for the TCP segment.</li>
+<li>Minus TCP header 20 = <b>1460</b> bytes of data (MSS). With 12 bytes of TCP options, 1448.</li>
+<li>UDP: 1500 − 20 − 8 = 1472 bytes of data before IP must fragment.</li>
+</ol></div>
+`,name:'Transport layer',sub:'TCP sessions, sequence numbers, flow control, UDP',lead:'TCP turns IP packets into a reliable, ordered, flow-controlled byte stream between two processes; UDP adds only ports and a checksum.',notes:`
+<div><h3>Ports and sockets</h3><ul>
+<li>IP delivers between interfaces; TCP/UDP deliver between <b>processes</b>. Port fields are <b>16 bits</b> (0–65535). Socket = IP address + port.</li>
+<li>Well-known: HTTP 80, HTTPS 443, SMTP 25. Registered 1024–49151 (IANA). Dynamic/ephemeral 49152–65535.</li>
+<li>Ports give <b>multiplexing</b>: many conversations between the same two hosts.</li>
+</ul></div>
+<div><h3>TCP header</h3><ul>
+<li><b>20 bytes minimum</b>. Source and destination port, sequence number, acknowledgement number, window size, flags (SYN, ACK, FIN, RST…), checksum (covers header and data).</li>
+<li>Sequence number = number of the first data byte in this segment. ACK = next byte expected (all before it received). Window = bytes the receiver can still accept.</li>
+<li>TCP is a byte stream: it does <b>not</b> preserve message boundaries (no framing). UDP does.</li>
+</ul></div>
+<div class="full"><h3>Sequence-number rules for trace questions</h3>
+<p><b>SYN and FIN each use up one sequence number. Pure ACKs use none. Data uses one per byte.</b> An ACK always names the next byte expected.</p>
+<pre>Client ISN 13564, server ISN 26387, server sends 14 then 17 bytes, client closes.
+C→S  SYN       seq=13564
+S→C  SYN-ACK   seq=26387  ack=13565
+C→S  ACK       seq=13565  ack=26388
+S→C  data 14B  seq=26388  (bytes 26388–26401)
+C→S  ACK       seq=13565  ack=26402
+S→C  data 17B  seq=26402  (bytes 26402–26418)
+C→S  ACK       seq=13565  ack=26419     ← ack of 2nd data segment
+C→S  FIN       seq=13565  ack=26419
+S→C  ACK       seq=26419  ack=13566
+S→C  FIN       seq=26419  ack=13566
+C→S  ACK       seq=13566  ack=26420     ← final client segment</pre>
+<p>Bytes indexed Q to R: segment length R−Q+1, acknowledged with ACK R+1. Total bytes from first data seq F to final ACK A: <b>A − F</b>.</p></div>
+<div><h3>Connection lifecycle</h3><ul>
+<li>Setup (3-way): SYN → SYN-ACK → ACK. States: client SYN SENT, server LISTEN → SYN RECEIVED, both ESTABLISHED.</li>
+<li>Teardown: FIN → ACK, FIN → ACK. Closer goes FIN WAIT 1 → FIN WAIT 2 → TIME WAIT; other side CLOSE WAIT → LAST ACK.</li>
+<li>A connection is <b>not a fixed route</b>; segments are still routed independently.</li>
+</ul></div>
+<div><h3>Segmentation and MSS</h3><ul>
+<li>MSS = most TCP data a host will accept in one segment. With MTU 1500: 1500 − 20 IP − 20 TCP = <b>1460</b>.</li>
+<li>Each side declares its MSS as an option in its <b>SYN</b>; it can differ in each direction. Data bigger than MSS is split into several segments, each routed independently, reordered by sequence number at the receiver.</li>
+</ul></div>
+<div><h3>Reliability</h3><ul>
+<li>Cumulative ACKs: ACK R confirms every byte up to R−1.</li>
+<li>Lost data detected by <b>timeout</b> (retransmit the unacknowledged segment) or by <b>3 duplicate ACKs</b> (fast retransmit of the segment those ACKs ask for).</li>
+<li>A lost ACK is harmless if a later cumulative ACK arrives before the timer; otherwise the sender retransmits data the receiver already has (duplicates are discarded). The receiver cannot know its ACK was lost.</li>
+</ul></div>
+<div><h3>Flow control</h3><ul>
+<li>Receiver advertises its window in every segment. WIN=0 means stop. When buffer space frees, it sends the <b>same ACK with a new window</b> (e.g. ACK=15425, WIN=1024).</li>
+<li>If that update is lost, the sender's <b>persist timer</b> expires and it sends a zero-window probe.</li>
+<li>Security: none in TCP itself (TLS adds it). Attacks: RST injection, hijacking, SYN floods.</li>
+</ul></div>
+<div class="full"><h3>UDP vs TCP</h3><div class="scroll"><table>
+<tr><th></th><th>UDP</th><th>TCP</th></tr>
+<tr><td>Header</td><td>8 bytes: source port, dest port, length, checksum</td><td>20+ bytes</td></tr>
+<tr><td>Connection</td><td>None</td><td>3-way handshake</td></tr>
+<tr><td>Reliability, ordering</td><td>None built in</td><td>Built in</td></tr>
+<tr><td>Flow / congestion control</td><td>None</td><td>Built in</td></tr>
+<tr><td>Unit</td><td>Independent datagrams, boundaries kept</td><td>Byte stream</td></tr>
+<tr><td>Good for</td><td>DNS, live audio/video, games, telemetry, QUIC</td><td>Files, web pages, email</td></tr></table></div>
+<p>Protocols over UDP can add reliability themselves (QUIC adds reliability, streams, TLS 1.3 and congestion control; it carries HTTP/3).</p></div><div class="full"><h3>Also worth knowing</h3><ul>
+<li>Every segment in the data phase carries source/destination ports, a sequence number and the <b>ACK flag</b> (always set after the handshake). SYN and FIN are not set.</li>
+<li><b>Which bytes may be sent</b>: from the last ACK number up to ACK + window − 1. ACK 6001 with window 2000 → bytes 6001–8000.</li>
+<li>Teardown numbers: client FIN seq=7000 → server ACK ack=7001; server FIN uses its current seq (e.g. 9500) with ack=7001; client's last ACK ack=9501.</li>
+<li><b>UDP demultiplexing</b>: the destination port (with the destination IP) picks the receiving socket; the source port is only for replies.</li>
+<li><b>TCP segmentation vs IP fragmentation</b>: segmentation is at layer 4, limited by MSS, and lost segments are retransmitted; fragmentation is at layer 3, limited by MTU, and one lost fragment loses the whole datagram.</li>
+</ul></div>`},
+{id:'web',w:`
+<div class="wk full"><h3>Base64, encoding by hand</h3>
+<p class="q0">Encode the text <code>Hi</code>.</p>
+<ol class="steps">
+<li>Characters to bytes (ASCII): H = 72, i = 105.</li>
+<li>Bytes to 8-bit binary: <code>01001000 01101001</code> (16 bits).</li>
+<li>Regroup into 6-bit pieces; pad the last with zeros: <code>010010 000110 1001<b>00</b></code>.</li>
+<li>Values: 18, 6, 36.</li>
+<li>Value to character: 0–25 → A–Z, 26–51 → a–z (value − 26), 52–61 → 0–9 (value − 52), 62 → +, 63 → /. So 18 → S, 6 → G, 36 → k (36 − 26 = 10th lower-case letter, counting from a = 0).</li>
+<li>Two input bytes make 3 characters, so add one <code>=</code> to reach a multiple of 4.</li>
+</ol>
+<p class="ans">Answer: SGk=</p></div>
+
+<div class="wk"><h3>Base64, decoding by hand</h3>
+<p class="q0">Decode <code>YWRt</code>.</p>
+<ol class="steps">
+<li>Characters to values: Y = 24, W = 22, R = 17, t = 19 + 26 = 45.</li>
+<li>Values to 6 bits: <code>011000 010110 010001 101101</code>.</li>
+<li>Regroup into bytes: <code>01100001 01100100 01101101</code> = 97, 100, 109.</li>
+<li>ASCII: a, d, m.</li>
+</ol>
+<p class="ans">Answer: adm (the start of admin:…)</p>
+<p>Each <code>=</code> at the end means one fewer output byte: decode the groups, then drop 1 byte per =.</p></div>
+
+<div class="wk"><h3>Base64 size formulas</h3>
+<ol class="steps">
+<li>Encoded length = 4 × ⌈n ÷ 3⌉. 7 bytes → 4 × 3 = 12 characters.</li>
+<li>Padding = (3 − n mod 3) mod 3. 7 mod 3 = 1 → <b>2</b> (==). 5 bytes → 1 (=). 6 bytes → 0.</li>
+<li>Decoded length = 3 × (characters ÷ 4) − number of =. 100 characters → 75 − padding (75, 74 or 73).</li>
+<li>Growth: 4 ÷ 3 ≈ 1.33, about 33% bigger.</li>
+</ol></div>
+
+<div class="wk tool full"><h3>Try it: Base64 with working</h3>
+<div class="row"><div><label for="b64M">Mode</label><select id="b64M"><option value="e">Text → Base64</option><option value="d">Base64 → text</option></select></div>
+<div><label for="b64In">Input</label><input id="b64In" value="Cat" autocomplete="off" spellcheck="false"></div></div>
+<div id="b64Out"></div></div>
+
+<div class="wk"><h3>Percent-encoding form data</h3>
+<p class="q0">A field named <code>place</code> holds <i>Jo's café &amp; bar</i>.</p>
+<ol class="steps">
+<li>Letters, digits and <code>- _ . ~</code> stay as they are.</li>
+<li>Space → <code>+</code> (in form data).</li>
+<li><code>'</code> is byte 0x27 → <code>%27</code>; <code>&amp;</code> → <code>%26</code> (it would otherwise split pairs).</li>
+<li>é is two UTF-8 bytes, C3 A9 → <code>%C3%A9</code>.</li>
+</ol>
+<p class="ans">place=Jo%27s+caf%C3%A9+%26+bar</p></div>
+
+<div class="wk"><h3>From address bar to request</h3>
+<p class="q0">https://shop.example.com:8443/basket/items?sort=price#total</p>
+<ol class="steps">
+<li>Scheme https: open TLS to port 8443 (the default would be 443).</li>
+<li>Request line: method + path + query + version: <code>GET /basket/items?sort=price HTTP/1.1</code>.</li>
+<li>Authority → <code>Host: shop.example.com:8443</code>.</li>
+<li><code>#total</code> stays in the browser and is used to scroll after loading.</li>
+</ol></div>
+
+<div class="wk full"><h3>Choosing the status code</h3>
+<ol class="steps">
+<li>Did it work? → 2xx. Plain success with a body: <b>200</b>. Created something new: <b>201</b> + Location. Worked, nothing to send back (e.g. after PUT or DELETE): <b>204</b>.</li>
+<li>Should the client look elsewhere? → 3xx. Moved for good: <b>301</b>. After a POST, go and GET another URL: <b>303</b>. Your cached copy is still fine: <b>304</b>.</li>
+<li>Client's fault? → 4xx. Malformed: <b>400</b>. Don't know who you are: <b>401</b> (+ WWW-Authenticate). Know you, not allowed: <b>403</b>. No such resource: <b>404</b>.</li>
+<li>Server's fault? → 5xx. Unexpected crash: <b>500</b>. Temporarily overloaded or a dependency down: <b>503</b>.</li>
+</ol></div>
+`,name:'Web layer',sub:'URIs, HTTP messages, methods, status codes, media types, Base64',lead:'HTTP gives every resource the same small interface: URIs to name things, methods to act, status codes to report, headers to describe.',notes:`
+<div><h3>Resources and names</h3><ul>
+<li>A resource is anything with a URI. A <b>representation</b> (e.g. JSON or HTML) is what travels; it reflects past, current or desired state. Representation = metadata (headers) + data (body).</li>
+<li>IRI ⊃ URI ⊃ URL and URN. URL says where/how to fetch; URN is a permanent name (<code>urn:isbn:…</code>); persistent URLs (DOI) are both.</li>
+<li><b>Opacity</b>: do not infer anything from the URI string. <code>/report.pdf</code> does not guarantee <code>Content-Type: application/pdf</code>.</li>
+</ul></div>
+<div><h3>Parts of a URI</h3>
+<pre>https://shop.example.com:8443/basket/items?sort=price#total
+scheme  authority (host:port) path         query      fragment</pre>
+<ul><li>Schemes: http, https, mailto, tel, file, ftp, urn, data.</li>
+<li>Request target sent to an origin server = <b>path + query</b> only: <code>GET /basket/items?sort=price HTTP/1.1</code>. The host goes in the <code>Host</code> header; the <b>fragment is never sent</b>.</li></ul></div>
+<div><h3>HTTP messages</h3><ul>
+<li>Start line, headers, <b>empty line</b>, body. Request start line: method, target, version. Response: version, status code, reason text.</li>
+<li>HTTP is <b>stateless</b>, an application/web-layer protocol (not transport), with no checksum. Standardised by the <b>IETF</b> (RFCs).</li>
+</ul></div>
+<div><h3>Status codes</h3><table>
+<tr><td>2xx</td><td>200 OK, 201 Created, 204 No Content (success, no body)</td></tr>
+<tr><td>3xx</td><td>301 Moved Permanently, 302 Found, 303 See Other, 304 Not Modified</td></tr>
+<tr><td>4xx</td><td>400 Bad Request, 401 Unauthorized (not authenticated), 403 Forbidden, 404 Not Found</td></tr>
+<tr><td>5xx</td><td>500 Internal Server Error, 503 Service Unavailable (temporary)</td></tr></table>
+<p class="tip">Post/Redirect/Get: answer the POST with <code>303 See Other</code> and <code>Location: /resource/7893/</code>; the browser then GETs that URL. Not 202, not Content-Location.</p></div>
+<div class="full"><h3>Methods</h3><div class="scroll"><table>
+<tr><th>Method</th><th>Does</th><th>Safe</th><th>Idempotent</th><th>Cacheable</th></tr>
+<tr><td>GET</td><td>Read a representation</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>HEAD</td><td>GET without the body</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>POST</td><td>Submit data / create in a collection</td><td></td><td></td><td>rarely</td></tr>
+<tr><td>PUT</td><td>Create or replace the whole resource</td><td></td><td>✓</td><td></td></tr>
+<tr><td>DELETE</td><td>Remove</td><td></td><td>✓</td><td></td></tr>
+<tr><td>OPTIONS</td><td>Which methods are allowed</td><td>✓</td><td>✓</td><td></td></tr>
+<tr><td>PATCH</td><td>Partial update</td><td></td><td></td><td></td></tr>
+<tr><td>CONNECT / TRACE</td><td>Tunnel / loop-back test</td><td>– / ✓</td><td>– / ✓</td><td></td></tr></table></div>
+<p>Safe = read-only. Idempotent = repeating has the same effect on the server (responses may differ: a second DELETE gives 404). Every safe method is idempotent. In REST: create with POST (to a collection), modify/replace with PUT; HTTP itself allows either for create or modify.</p></div>
+<div><h3>Content-Type, charsets, multipart</h3><ul>
+<li><code>type/subtype; parameter</code>, e.g. <code>text/html; charset=utf-8</code>. Types: text, image, audio, video, application (json, pdf, octet-stream).</li>
+<li>US-ASCII 7-bit 128 chars; ISO-8859-1 8-bit 256; UTF-8 1–4 bytes, all Unicode, ASCII-compatible.</li>
+<li>RFC 6657 removed the US-ASCII default: each text/* type either forbids or requires a charset parameter.</li>
+<li><code>multipart/…; boundary=X</code>: parts start <code>--X</code>, the last boundary ends <code>--X--</code>. File uploads use <code>multipart/form-data</code>.</li>
+</ul></div>
+<div><h3>Base64</h3><ul>
+<li>Take 3 bytes (24 bits) → four 6-bit groups → four characters from A–Z, a–z, 0–9, +, /.</li>
+<li>Last group of 2 bytes → 3 chars + <code>=</code>; 1 byte → 2 chars + <code>==</code>. Output is always a multiple of 4 characters; size grows by 4/3.</li>
+<li>5 bytes = 3 + 2 → one <code>=</code>. 100 characters = 25 groups → 75, 74 or 73 bytes depending on padding.</li>
+<li><b>Not encryption</b>: anyone can decode it.</li>
+</ul></div><div class="full"><h3>Also worth knowing</h3><ul>
+<li><b>Same resource?</b> URIs that differ only in the fragment name the same resource (the fragment is never sent). Paths are case-sensitive, different query values are different resources, and http vs https are different schemes.</li>
+<li>A POST that creates a resource should answer <b>201 Created</b> with a <code>Location</code> header naming the new URL. (Post/Redirect/Get for browser forms uses 303 instead.)</li>
+<li><b>Conditional GET</b>: the server labels a version with <code>ETag: "a1b2"</code> or <code>Last-Modified</code>; the client asks <code>If-None-Match: "a1b2"</code> or <code>If-Modified-Since</code>; if unchanged the answer is <b>304 Not Modified</b> with no body.</li>
+<li><b>Base64</b> exists so arbitrary bytes survive text-only channels (headers, email, JSON). It is not compression (+33%), not encryption, not a hash.</li>
+</ul></div>`},
+{id:'arch',w:`
+<div class="wk"><h3>Modular arithmetic</h3>
+<ol class="steps">
+<li>a mod q = remainder after dividing by q. 125 mod 11: 11 × 11 = 121, remainder <b>4</b>.</li>
+<li>Negative trick: 19 ≡ −4 (mod 23), which makes powers easier.</li>
+<li>Reduce as you go: (a × b) mod q = ((a mod q) × (b mod q)) mod q.</li>
+<li>Powers by repeated squaring, 5<sup>6</sup> mod 23:
+<pre>5^2 = 25        ≡ 2
+5^4 = 2^2 = 4   ≡ 4
+5^6 = 5^4 × 5^2 = 4 × 2 = 8</pre></li>
+</ol></div>
+
+<div class="wk"><h3>Diffie–Hellman end to end</h3>
+<p class="q0">Public q = 23, g = 5. Alice x = 6, Bob y = 15.</p>
+<ol class="steps">
+<li>Alice sends A = 5<sup>6</sup> mod 23 = <b>8</b>.</li>
+<li>Bob sends B = 5<sup>15</sup> mod 23: 5<sup>8</sup> = 4<sup>2</sup> = 16, so 5<sup>15</sup> = 5<sup>8</sup>·5<sup>4</sup>·5<sup>2</sup>·5 = 16·4·2·5 = 640 ≡ <b>19</b>.</li>
+<li>Alice computes 19<sup>6</sup> ≡ (−4)<sup>6</sup> = 4096 ≡ <b>2</b>.</li>
+<li>Bob computes 8<sup>15</sup>: 8<sup>2</sup> ≡ 18, 8<sup>4</sup> ≡ 2, 8<sup>8</sup> ≡ 4; 4·2·18·8 = 1152 ≡ <b>2</b>.</li>
+<li>The eavesdropper saw 23, 5, 8 and 19 but not 6 or 15.</li>
+</ol>
+<p class="ans">Shared key: 2</p></div>
+
+<div class="wk"><h3>Caesar cipher with wrap-round</h3>
+<p class="q0">Encrypt ZEBRA with key 4, then break a cipher by frequency.</p>
+<ol class="steps">
+<li>Number letters A = 0 … Z = 25. Encrypt: (p + k) mod 26. Z = 25 → 29 mod 26 = 3 = D; E → I; B → F; R → V; A → E. <b>DIFVE</b>.</li>
+<li>Decrypt: (c − k) mod 26: D = 3 → −1 mod 26 = 25 = Z.</li>
+<li>Breaking: if the commonest ciphertext letter is H, guess it is E. H − E = 3, so the key is probably 3; there are only 25 keys to try anyway.</li>
+</ol></div>
+
+<div class="wk"><h3>Building and reading Basic auth</h3>
+<ol class="steps">
+<li>Join username and password with a colon: <code>maya:pass123</code>.</li>
+<li>Base64-encode the bytes: <code>bWF5YTpwYXNzMTIz</code>.</li>
+<li>Send <code>Authorization: Basic bWF5YTpwYXNzMTIz</code>.</li>
+<li>To read one, decode and split at the first colon. <code>dXNyMjUwNDg6…</code> → usr25048 : swPie3!a4r2@Ud1suqnAo.</li>
+</ol>
+<p class="ans">Anyone on the path can do step 4, so Basic needs HTTPS.</p></div>
+
+<div class="wk"><h3>Which intermediary is it?</h3>
+<ol class="steps">
+<li>Who installed it? Client side (school, office, your browser settings) → <b>forward proxy</b>. Website owner → <b>reverse proxy / gateway</b>.</li>
+<li>Does the client know it is there? Yes → forward proxy. It believes it is the real server → gateway.</li>
+<li>What is it for? Filtering, logging, sharing one cache among users → forward. Load balancing, TLS termination, protecting backends, accelerator cache → gateway.</li>
+</ol></div>
+
+<div class="wk"><h3>A cookie session, message by message</h3>
+<pre>1  POST /login            (form: user, password)
+   ← 303 See Other, Location: /home
+     Set-Cookie: sid=a91f; HttpOnly; Secure; SameSite=Lax
+2  GET /home              Cookie: sid=a91f
+   ← 200 (server looks up a91f → "Sam, basket: 2 items")
+3  GET /basket            Cookie: sid=a91f
+4  POST /logout           Cookie: sid=a91f
+   ← Set-Cookie: sid=; Max-Age=0   (deletes it)</pre>
+<p>The cookie holds only a key; the state is on the server, which is why this is not stateless in REST's sense.</p></div>
+`,name:'Architecture, REST, state, security',sub:'Proxies, REST, cookies, crypto, TLS, authentication',lead:'Intermediaries, statelessness and HTTPS make the web scale and stay safe; authentication says who you are, authorisation what you may do.',notes:`
+<div><h3>Intermediaries</h3><ul>
+<li>Client and server are <b>roles</b>; an intermediary is a server to the client and a client to the next hop.</li>
+<li><b>Forward proxy</b>: chosen by the client side (school, company) for filtering, logging, shared cache. Squid.</li>
+<li><b>Reverse proxy = gateway</b>: placed in front of servers by the site owner for load balancing, caching, security, hiding legacy backends. NGINX.</li>
+<li>Caches can sit in any component: browser, proxy, gateway, server. Not only client side.</li>
+</ul></div>
+<div><h3>REST (Fielding, 2000)</h3><ul>
+<li>An architectural <b>style</b>, not a protocol. Uniform interface: identification of resources; manipulation through representations; self-descriptive messages; <b>HATEOAS</b>.</li>
+<li>HATEOAS: representations carry links that tell the client what it can do next (state + navigational links). Not a header, not a standard spec.</li>
+<li>Links live in the body (<code>&lt;a&gt;</code>, <code>&lt;link&gt;</code>, JSON-LD) or the <code>Link</code> header with <code>rel="next"</code> etc.</li>
+<li>Stateless: every request carries everything needed; application state lives with the client, resource state on the server.</li>
+</ul></div>
+<div><h3>Sessions and cookies</h3><ul>
+<li>A web session is an application idea, not tied to a TCP connection.</li>
+<li>Server sends <code>Set-Cookie: sid=a91f</code>; browser returns <code>Cookie: sid=a91f</code> on every request. A session-ID cookie points to state kept on the server, which conflicts with REST statelessness.</li>
+<li>Uses: session management, personalisation, tracking. Modern client storage: localStorage, sessionStorage, IndexedDB.</li>
+<li>UK law: UK GDPR + PECR, regulator ICO. Strictly necessary cookies need no consent; tracking cookies do.</li>
+</ul></div>
+<div><h3>Cross-cutting concerns</h3>
+<p>Naming, session/state, security, reliability, scalability, management, governance, description. Applied to any layer: e.g. caching mainly serves <b>scalability</b>, relies on safe methods and statelessness, governed by IETF RFCs.</p>
+<p>Governance: IETF (HTTP, TLS, URIs), W3C/WHATWG (HTML, DOM, XHR), IANA (ports, media types, addresses), Unicode Consortium.</p></div>
+<div><h3>Cryptography</h3><ul>
+<li>Symmetric: same key encrypts and decrypts. Caesar cipher shifts letters by the key (key 3: WEB → ZHE); 25 keys, brute-forced instantly.</li>
+<li><code>a mod q</code> is the remainder; you may reduce before or after multiplying or powering.</li>
+<li>Diffie–Hellman: public q, g; send gˣ and gʸ mod q; both compute gˣʸ mod q. Eavesdropper faces the discrete-log problem. <b>No authentication → man-in-the-middle</b>.</li>
+</ul></div>
+<div><h3>TLS and HTTPS</h3><ul>
+<li>Aims: confidentiality, integrity, authentication — <b>server always, client optionally</b> (mutual TLS).</li>
+<li>TLS 1.3: ClientHello (key share) → ServerHello (key share) → everything encrypted → Certificate → CertificateVerify (signature, defeats MITM) → Finished. One round trip; forward secrecy.</li>
+<li>HTTPS = HTTP over TLS, port <b>443</b> (HTTP 80). Encrypted: path, query, headers, body. Still visible: <b>IP addresses</b>, sizes, timing. Protection ends where TLS terminates (often a reverse proxy).</li>
+<li>IPsec (network layer: ESP, AH, IKE; transport or tunnel mode, VPNs). DTLS = TLS for UDP.</li>
+</ul></div>
+<div class="full"><h3>Authentication and authorisation</h3><ul>
+<li>Authentication = who are you (<b>401</b> + <code>WWW-Authenticate</code>). Authorisation = what may you do (<b>403</b>).</li>
+<li><b>Basic</b>: <code>Authorization: Basic base64(user:password)</code>. Decodable by anyone, so only over HTTPS. <code>dXNyMjUwNDg6c3dQaWUzIWE0cjJAVWQxc3VxbkFv</code> → user <code>usr25048</code>, password <code>swPie3!a4r2@Ud1suqnAo</code>.</li>
+<li><b>Digest</b>: server sends a nonce; client sends hash(credentials, nonce, request). Password not sent, replays blocked, but content still unencrypted.</li>
+<li>A login form posting <code>username=alice&amp;password=pass1</code> over plain HTTP is readable and modifiable by anyone on the path; form encoding protects nothing; it is not Basic auth.</li>
+<li><b>OAuth 2.0</b>: delegated authorisation with scoped, expiring, revocable access tokens (roles: resource owner, client, resource server, authorisation server). <b>OpenID Connect</b> adds authentication with an ID token ("Sign in with Google").</li>
+</ul></div><div class="full"><h3>Also worth knowing</h3><ul>
+<li><b>Network attacks</b> (named as examinable): IP spoofing (forged source address; "blind" when the attacker cannot see replies), denial of service and distributed DoS (floods, e.g. TCP SYN floods filling half-open connections), routing attacks (false routes to divert or drop traffic), man-in-the-middle, replay (resending captured messages).</li>
+<li><b>Cryptographic hash functions</b> (named as examinable): fixed-size digest, one-way, a tiny change gives a completely different output, collisions infeasible (SHA-256). Used for authentication without revealing secrets: stored password hashes, Digest auth's hash with a nonce, message authentication codes, the Finished check in TLS.</li>
+<li><b>Symmetric</b> (AES): one shared key, fast for bulk data, but the key must be distributed. <b>Asymmetric</b>: each party has a public and a private key; slower, used for key exchange and signatures. TLS uses asymmetric crypto to agree a key, then symmetric for the data.</li>
+<li><b>Caesar frequency analysis</b>: the most common ciphertext letter is probably E; its distance from E is the shift (H → E means +3).</li>
+<li>The server's <b>certificate</b> authenticates the server and gives the client its public key. It does not encrypt the data itself.</li>
+<li><b>OAuth 2.0 authorisation-code flow</b>: app redirects the user to the authorisation server → user signs in and consents → server redirects back with a short-lived <b>code</b> → app sends code + its client_id and client_secret to the token endpoint → gets an <b>access token</b> → calls the resource server with it.</li>
+<li><b>Cookie security attributes</b>: <code>HttpOnly</code> (JavaScript cannot read it), <code>Secure</code> (HTTPS only), <code>SameSite=Strict/Lax</code> (not sent on cross-site requests). <code>Domain</code> and <code>Path</code> only widen or narrow where it is sent.</li>
+<li><b>Content negotiation</b> (listed as not assessed): client sends <code>Accept</code>, <code>Accept-Language</code>; server picks a representation and adds <code>Vary: Accept-Language</code> so caches store one copy per value.</li>
+</ul></div>`},
+{id:'mark',w:`
+<div class="wk full"><h3>One form, sent with GET and with POST</h3>
+<pre>&lt;form action="/register" method="..."&gt;
+  &lt;input name="name"&gt;   ← user types: Jo Lee
+  &lt;input name="city"&gt;   ← user types: Leeds
+  &lt;input type="submit" value="Go"&gt;   ← no name, so not sent
+&lt;/form&gt;</pre>
+<ol class="steps">
+<li>Encode each named field: <code>name=Jo+Lee</code>, <code>city=Leeds</code>; join with &amp;: <code>name=Jo+Lee&amp;city=Leeds</code>.</li>
+<li>GET: <code>GET /register?name=Jo+Lee&amp;city=Leeds HTTP/1.1</code>, no body.</li>
+<li>POST: request line <code>POST /register HTTP/1.1</code>, <code>Content-Type: application/x-www-form-urlencoded</code>, body as above.</li>
+<li>Content-Length counts the body's bytes: "name=Jo+Lee" (11) + "&amp;" (1) + "city=Leeds" (10) = <b>22</b>.</li>
+</ol></div>
+
+<div class="wk"><h3>JavaScript + and type coercion</h3>
+<p class="q0">Evaluate <code>1 + 2 + "3" + 4 + 5</code>.</p>
+<ol class="steps">
+<li>Left to right. 1 + 2 = 3 (both numbers).</li>
+<li>3 + "3": one side is a string, so join: "33".</li>
+<li>"33" + 4 = "334", then "334" + 5 = <b>"3345"</b>.</li>
+<li>Only + joins strings. Other operators convert to numbers: "10" − 2 = 8, "4" * "2" = 8, true + 1 = 2.</li>
+</ol></div>
+
+<div class="wk"><h3>Finding well-formedness errors</h3>
+<pre>&lt;?xml version="1.0"?&gt;
+&lt;shop&gt;
+  &lt;item id=7&gt;Tea &amp; cake&lt;/Item&gt;
+  &lt;price&gt;3.50&lt;/price&gt;
+&lt;/shop&gt;
+&lt;shop/&gt;</pre>
+<ol class="steps">
+<li>Attributes must be quoted: <code>id="7"</code>.</li>
+<li>A bare &amp; must be written <code>&amp;amp;</code>.</li>
+<li>Case-sensitive: <code>&lt;item&gt;</code> closed by <code>&lt;/Item&gt;</code> doesn't match.</li>
+<li>Two root elements: only one is allowed.</li>
+</ol>
+<p class="ans">4 errors. Repeated elements, like two price elements, would be fine.</p></div>
+
+<div class="wk"><h3>Resolving namespaces</h3>
+<pre>&lt;lib xmlns="http://books.ex/ns" xmlns:m="http://music.ex/ns"&gt;
+  &lt;title&gt;Dune&lt;/title&gt;
+  &lt;m:title&gt;Glow&lt;/m:title&gt;
+  &lt;cd xmlns="http://music.ex/ns"&gt;&lt;title&gt;Wave&lt;/title&gt;&lt;/cd&gt;
+&lt;/lib&gt;</pre>
+<ol class="steps">
+<li>No prefix → nearest default xmlns above. lib, the first title → books.</li>
+<li>m: prefix → music.</li>
+<li>cd redeclares the default, so cd and its title "Wave" → music.</li>
+<li>The URIs are names; nothing is downloaded.</li>
+</ol></div>
+
+<div class="wk"><h3>An XMLHttpRequest, state by state</h3>
+<pre>const x = new XMLHttpRequest();   readyState 0  UNSENT
+x.open("GET", "/api/weather", true); 1  OPENED
+x.send();                            (request leaves)
+  headers arrive                     2  HEADERS_RECEIVED  status 200
+  body downloading                   3  LOADING
+  body complete                      4  DONE
+x.onreadystatechange runs at each change;
+act when readyState === 4 && status === 200,
+then JSON.parse(x.responseText).</pre></div>
+
+<div class="wk"><h3>JSON.stringify and JSON.parse</h3>
+<pre>JSON.stringify({ n: "Kai", age: 21, tags: ["a"],
+  born: new Date(Date.UTC(2005, 0, 2)), f: () =&gt; 1, u: undefined })
+→ '{"n":"Kai","age":21,"tags":["a"],"born":"2005-01-02T00:00:00.000Z"}'</pre>
+<ol class="steps">
+<li>The Date became a string (JSON has no date type).</li>
+<li>The function and undefined disappeared.</li>
+<li>JSON.parse gives back an object, but born stays a string until you call new Date(...).</li>
+</ol></div>
+`,name:'Markup and client side',sub:'HTML, forms, XML, DOM, JavaScript, JSON, AJAX',lead:'HTML displays, XML carries data with your own tags, JavaScript changes the DOM in the browser, and AJAX fetches data without a reload.',notes:`
+<div><h3>HTML</h3><ul>
+<li><code>&lt;html&gt;</code> root; <code>&lt;head&gt;</code> holds metadata and <code>&lt;title&gt;</code>, not content; <code>&lt;body&gt;</code> holds the content.</li>
+<li>Whitespace collapses; <code>&lt;pre&gt;</code> keeps it. Tables: <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;th&gt;</code> (header cell). Lists <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code>/<code>&lt;li&gt;</code>.</li>
+<li>CSS describes presentation. Presentational attributes like <code>bgcolor</code> and <code>&lt;center&gt;</code> are old HTML 4 style, obsolete in HTML5.</li>
+<li>HTML: HTML 4.01 → XHTML (HTML as XML) → HTML5 → WHATWG Living Standard.</li>
+</ul></div>
+<div><h3>Forms</h3><ul>
+<li><code>&lt;form action method&gt;</code>; controls: input, textarea, select/option, button, label, fieldset. Only controls with a <b>name</b> are sent.</li>
+<li>Encoding (GET and POST alike): <code>name=value</code> pairs joined by <code>&amp;</code>, space → <code>+</code>, others → <code>%XX</code>. GET puts it in the URL query; POST in the body.</li>
+<li><code>size</code> = visible width; <code>maxlength</code> limits characters. <code>select multiple</code> sends the name once per chosen option; remove <code>multiple</code> and add <code>required</code> for one compulsory choice.</li>
+<li>File upload needs <code>method="post" enctype="multipart/form-data"</code>; with GET only the file name (or nothing) is sent. <code>type="date"</code> gives a browser date picker.</li>
+<li>Password fields hide characters but encrypt nothing.</li>
+</ul></div>
+<div><h3>XML</h3><ul>
+<li>Your own tags, for data. <b>Case-sensitive</b>. One root, every element closed (<code>&lt;x/&gt;</code> for empty), proper nesting, quoted attributes.</li>
+<li>Names start with a letter or <code>_</code>; may contain letters, digits, <code>-</code>, <code>_</code>, <code>.</code>; no spaces; not starting with a digit or "xml". Valid: <code>&lt;Answer3&gt;</code>, <code>&lt;true.false&gt;</code>. Invalid: <code>&lt;5Questions&gt;</code>, <code>&lt;&gt;</code>, <code>&lt;true false&gt;</code>.</li>
+<li>Prolog: <code>&lt;?xml version encoding standalone?&gt;</code> first, optional DOCTYPE. Entities <code>&amp;lt; &amp;gt; &amp;amp; &amp;quot; &amp;apos;</code>. Comments are <b>ignored</b> by parsers.</li>
+<li>Namespaces: <code>xmlns="URI"</code> default for the element and descendants; <code>xmlns:p="URI"</code> for <code>p:</code> names. The URI is the identity.</li>
+<li>Well-formed (syntax) vs valid (matches a schema: DTD, XSD, RELAX NG, Schematron). XSD is written in XML, <code>.xsd</code>, namespace <code>http://www.w3.org/2001/XMLSchema</code>. XML is <b>not</b> a kind of HTML, and tags have no universal meaning.</li>
+</ul></div>
+<div><h3>DOM and JavaScript</h3><ul>
+<li>DOM: the page as a tree of nodes (WHATWG living standard, language-independent). Events: click, dblclick, keydown/keyup, submit, change, focus, blur, load, resize, scroll.</li>
+<li>JavaScript: ECMAScript; runs in the browser <b>and</b> on servers (Node.js); <b>dynamically typed</b>; interpreted (JIT-compiled in practice); case-sensitive; goes in <code>&lt;script&gt;</code> (inline, internal, or external file — best).</li>
+<li>Left to right with <code>+</code>: <code>5+5+"5"</code> → <code>"105"</code>; <code>"5"+5+5</code> → <code>"555"</code>.</li>
+<li>jQuery: <code>$(selector).action(handler)</code>; a handler is a callback.</li>
+</ul></div>
+<div><h3>JSON</h3><ul>
+<li>Text-based, lightweight, language-independent key–value format; less verbose and easier to parse than XML.</li>
+<li>Six types: string, number, boolean, array, object, null. <b>No date type</b>, no comments, keys always double-quoted strings, no trailing commas.</li>
+<li><code>JSON.parse</code> text → object; <code>JSON.stringify</code> object → text (Dates become strings; functions and undefined dropped).</li>
+</ul></div>
+<div><h3>AJAX</h3><ul>
+<li>A <b>group of technologies</b>, not a language: HTML/CSS, JS, DOM, XMLHttpRequest/fetch, any data format (XML, JSON, HTML, plain text…).</li>
+<li>Main aim: <b>asynchronous</b> requests that update part of the page without a reload.</li>
+<li>XHR: <code>open(method,url,async)</code>, <code>send()</code> / <code>send(body)</code>, <code>onreadystatechange</code>; <b>readyState</b> 0 unsent, 1 opened, 2 headers received, 3 loading, 4 done; <b>status</b> is the HTTP code (200, 404…).</li>
+<li><code>fetch</code> returns Promises; a 404 still resolves, so check <code>response.ok</code>. Risks: XSS, session misuse.</li>
+</ul></div><div class="full"><h3>Also worth knowing</h3><ul>
+<li><b>Descriptive (semantic) vs presentational</b> elements: <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;header&gt;</code>, <code>&lt;footer&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;strong&gt;</code> say what content is; <code>&lt;font&gt;</code>, <code>&lt;center&gt;</code>, <code>&lt;b&gt;</code> only how it looks. article, section, nav, header, footer, aside are new in HTML5.</li>
+<li>Forms that create records use <b>POST</b> (not idempotent); a search form uses GET (<code>/q?search=hello+world</code>).</li>
+<li><b>XSS-safe text</b>: set <code>el.textContent</code>; <code>innerHTML</code>, <code>outerHTML</code> and <code>insertAdjacentHTML</code> parse the string as markup.</li>
+<li><code>typeof null</code> is <code>"object"</code> (a historical quirk); <code>typeof undefined</code> is <code>"undefined"</code>.</li>
+<li><b>Event phases</b>: capture (down from document), target, bubble (back up). <code>addEventListener(type, fn)</code> listens in the bubble phase by default. <code>preventDefault()</code> cancels the browser's default action (e.g. a form navigating away); <code>stopPropagation()</code> stops bubbling.</li>
+<li><b>Array methods</b>: <code>map</code>, <code>filter</code>, <code>slice</code>, <code>concat</code> return new arrays; <code>push</code>, <code>pop</code>, <code>sort</code>, <code>reverse</code>, <code>splice</code> change the original.</li>
+<li><b>CORS</b>: browser JavaScript may only read a response from another origin if the server sends <code>Access-Control-Allow-Origin</code> for your origin. Without it the request can succeed (200 in DevTools) yet your code gets an error.</li>
+</ul></div>`},
+{id:'ws',w:`
+<div class="wk full"><h3>Validating an object against a schema</h3>
+<pre>Schema: { "type": "object",
+          "properties": { "name": {"type": "string"},
+                          "age":  {"type": "integer", "minimum": 0} },
+          "required": ["name", "email"] }
+Data:   { "name": "Ana", "age": -3, "city": "Leeds" }</pre>
+<ol class="steps">
+<li>type: it is an object ✓.</li>
+<li>required: name present ✓; <b>email missing ✗</b>.</li>
+<li>properties: name is a string ✓; age is an integer ✓ but <b>−3 &lt; minimum 0 ✗</b>.</li>
+<li>city is not listed: allowed, because there is no <code>"additionalProperties": false</code>.</li>
+</ol>
+<p class="ans">Invalid: 2 errors (missing email, age below minimum).</p></div>
+
+<div class="wk full"><h3>Tuple arrays, position by position</h3>
+<p class="q0">items = [number, string, enum Street/Avenue/Boulevard, enum NW/NE/SW/SE]</p>
+<div class="scroll"><table><tr><th>Array</th><th>Check</th><th>default</th><th>additionalItems: false</th><th>additionalItems: string</th></tr>
+<tr><td>[1600,"Pennsylvania","Avenue","NW"]</td><td>all 4 positions OK</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>[24,"Sussex","Drive"]</td><td>"Drive" not in enum</td><td>✗</td><td>✗</td><td>✗</td></tr>
+<tr><td>["Palais de l'Élysée"]</td><td>position 1 not a number</td><td>✗</td><td>✗</td><td>✗</td></tr>
+<tr><td>[1600,"Pennsylvania","Avenue"]</td><td>shorter is fine</td><td>✓</td><td>✓</td><td>✓</td></tr>
+<tr><td>[…,"NW","Washington"]</td><td>extra item is a string</td><td>✓</td><td>✗</td><td>✓</td></tr>
+<tr><td>[…,"NW",20500]</td><td>extra item is a number</td><td>✓</td><td>✗</td><td>✗</td></tr></table></div></div>
+
+<div class="wk"><h3>Expanding Turtle into triples</h3>
+<pre>@prefix ex: &lt;http://ex.org/&gt; .
+ex:kim ex:likes ex:tea , ex:jazz ;
+       ex:age 30 ;
+       a ex:Person .</pre>
+<ol class="steps">
+<li><code>,</code> repeats subject and predicate: (kim, likes, tea), (kim, likes, jazz).</li>
+<li><code>;</code> repeats the subject: (kim, age, 30).</li>
+<li><code>a</code> = rdf:type: (kim, rdf:type, Person).</li>
+<li>Expand prefixes: ex:kim = &lt;http://ex.org/kim&gt;.</li>
+</ol>
+<p class="ans">4 triples.</p></div>
+
+<div class="wk"><h3>Running a SPARQL query by hand</h3>
+<pre>Data: amir knows bea .  bea knows cal .
+      amir interest "chess" .  cal interest "jazz" .
+SELECT ?x ?y WHERE { ?x knows ?y . ?y interest ?i }</pre>
+<ol class="steps">
+<li>Pattern 1 bindings: (x=amir, y=bea), (x=bea, y=cal).</li>
+<li>Pattern 2 bindings: (y=amir, i=chess), (y=cal, i=jazz).</li>
+<li>Join on the shared variable ?y: bea has no interest → row dropped; cal matches.</li>
+<li>Project the SELECT variables.</li>
+</ol>
+<p class="ans">One row: ?x = bea, ?y = cal.</p></div>
+
+<div class="wk"><h3>Extracting RDFa</h3>
+<pre>&lt;section about="https://ex.org/series/pose"&gt;
+ &lt;h2 property="dc:title"&gt;Pose&lt;/h2&gt;
+ &lt;p&gt;By &lt;a property="dc:creator" href="https://ex.org/p/ryan"&gt;Ryan&lt;/a&gt;
+   and Brad.&lt;/p&gt;
+&lt;/section&gt;</pre>
+<ol class="steps">
+<li>Find each <code>property</code>: two → two triples.</li>
+<li>Subject: nearest about/resource above → the series (not the page, not the p).</li>
+<li>Object: h2 has no href → literal "Pose"; the link → its href IRI, whatever its text.</li>
+<li>"Brad" has no property → no triple.</li>
+</ol>
+<p class="ans">(series, title, "Pose") and (series, creator, ryan)</p></div>
+
+<div class="wk"><h3>JSON-LD to triples</h3>
+<pre>{ "@context": { "ex": "http://ex.org/v#", "name": "ex:name",
+    "home": {"@id": "ex:home", "@type": "@id"},
+    "price": {"@id": "ex:price", "@type": "xsd:decimal"} },
+  "@id": "http://ex.org/lamp", "@type": "ex:Product",
+  "name": "Lamp", "home": "http://ex.org/lamps",
+  "price": "24.99", "seller": "Kim" }</pre>
+<ol class="steps">
+<li>Subject = @id: &lt;http://ex.org/lamp&gt;.</li>
+<li>@type → (lamp, rdf:type, ex:Product).</li>
+<li>name → ex:name, plain literal "Lamp".</li>
+<li>home has @type @id → IRI object &lt;http://ex.org/lamps&gt;.</li>
+<li>price → literal "24.99" typed xsd:decimal.</li>
+<li>seller isn't in the context → dropped.</li>
+</ol>
+<p class="ans">4 triples.</p></div>
+
+<div class="wk"><h3>Rating a dataset with the 5 stars</h3>
+<ol class="steps">
+<li>Open licence (CC-BY, OGL)? No → <b>0 stars</b>, stop. Yes → ★.</li>
+<li>Machine-readable structured data, not a scan? → ★★ (Excel counts).</li>
+<li>Non-proprietary format (CSV, not XLSX)? → ★★★.</li>
+<li>URIs identify things, published as RDF/SPARQL? → ★★★★.</li>
+<li>Links out to other people's data? → ★★★★★.</li>
+</ol>
+<p class="ans">CSV under CC-BY = ★★★. XLSX under a restrictive licence = 0.</p></div>
+`,name:'Web services and semantic web',sub:'JSON Schema, SOAP vs REST, RDF, OWL, SPARQL, RDFa, Linked Data, JSON-LD',lead:'Web services expose software over HTTP; the semantic web makes the data itself machine-readable with URIs and triples.',notes:`
+<div><h3>JSON Schema</h3><ul>
+<li>Checks types, structure and required data — <b>not meaning</b>. Types: string, number, integer, boolean, array, object, null.</li>
+<li><code>properties</code> are optional unless in <code>required</code>; extra keys allowed unless <code>additionalProperties:false</code>. A property present with the wrong type fails.</li>
+<li>Numbers: minimum ≥, exclusiveMinimum &gt;, maximum ≤, exclusiveMaximum &lt;, multipleOf. Strings: minLength, maxLength, pattern, format. <code>enum</code> lists allowed values.</li>
+<li>anyOf (≥1), oneOf (exactly 1), allOf, not.</li>
+</ul></div>
+<div><h3>Array keywords</h3><ul>
+<li><code>"items": {schema}</code>: <b>every</b> element must match. <code>[]</code> passes.</li>
+<li><code>"items": [s1, s2…]</code> (tuple, older drafts; <code>prefixItems</code> in 2020-12): element i matches schema i. Shorter arrays pass. Extra elements allowed unless <code>"additionalItems": false</code>, or must match <code>"additionalItems": {schema}</code>.</li>
+<li><code>"contains": {schema}</code>: <b>at least one</b> element matches; <code>[]</code> fails.</li>
+</ul></div>
+<div><h3>Web services and SOAP</h3><ul>
+<li>Service = public, constant <b>interface</b> + private, changeable implementation. Advantages: reusability, <b>language transparency</b> (provider and client in different languages), usability, deployability. Considerations: latency, partial failure.</li>
+<li>SOAP roles: provider, requester, registry (UDDI): publish, find, bind. WSDL (XML) elements: types, message, portType (operations), binding.</li>
+<li>SOAP message: Envelope → optional Header → Body (→ Fault on error). <b>No footer.</b> XML only.</li>
+</ul></div>
+<div><h3>SOAP vs REST</h3><table>
+<tr><th></th><th>SOAP</th><th>REST</th></tr>
+<tr><td>Kind</td><td>Protocol, strict</td><td>Architectural style</td></tr>
+<tr><td>Approach</td><td>Functions (getUser)</td><td>Resources (/users/42)</td></tr>
+<tr><td>Formats</td><td>XML only</td><td>JSON, XML, HTML, text…</td></tr>
+<tr><td>Transport</td><td>HTTP, SMTP, UDP…</td><td>HTTP</td></tr>
+<tr><td>Caching</td><td>No</td><td>Yes</td></tr>
+<tr><td>Security</td><td>WS-Security, ACID</td><td>HTTPS</td></tr>
+<tr><td>Best for</td><td>Banking, enterprise</td><td>Public, mobile APIs</td></tr></table></div>
+<div><h3>RDF and Turtle</h3><ul>
+<li>Statements are triples: <b>subject predicate object</b>. Subjects and predicates are IRIs; objects are IRIs or literals (<code>"Paul"</code>, <code>"2008-12-31"^^xsd:date</code>). A set of triples is a graph.</li>
+<li><code>@prefix ex: &lt;…&gt; .</code> · <code>;</code> same subject, new predicate · <code>,</code> same subject and predicate, new object · <code>a</code> = rdf:type · <code>.</code> ends.</li>
+<li>Vocabularies: Dublin Core (<code>dc:</code>), FOAF (<code>foaf:</code>). DBpedia = Wikipedia as RDF. Stored in triple stores / graph databases.</li>
+</ul></div>
+<div><h3>OWL ontologies</h3><ul>
+<li>Classes (<code>owl:Class</code>), individuals (<code>owl:NamedIndividual</code>, typed with <code>a</code>), <code>rdfs:subClassOf</code> (transitive), object properties (to individuals) and datatype properties (to literals).</li>
+<li><code>rdfs:domain</code> = class of subjects, <code>rdfs:range</code> = class of objects (or an xsd type). A reasoner (HermiT in Protégé) infers types from them.</li>
+<li><code>owl:equivalentClass</code>: same members both ways (not "can be"). <code>owl:sameAs</code>: same individual. Social method: small ontologies plus mappings.</li>
+</ul></div>
+<div><h3>SPARQL</h3><ul>
+<li><code>PREFIX</code>, <code>SELECT ?vars WHERE { patterns }</code>. Shared variables join patterns; a missing triple drops the row.</li>
+<li><code>UNION</code> combines alternatives. <code>rdfs:subClassOf+</code> follows one or more steps. Results are a table of bindings — IRIs or literals, whichever the variable holds.</li>
+<li>Without a reasoner only stated triples match: nothing is "a owl:Thing" unless written.</li>
+</ul></div>
+<div><h3>RDFa</h3><ul>
+<li><code>property</code> on an element = predicate. Subject: the nearest <code>about</code>/<code>resource</code> above, else the page itself. Object: the element's text, or its <code>href</code> IRI if it is a link (link text then does not matter).</li>
+<li>No <code>property</code>, no triple. Count one statement per <code>property</code> attribute.</li>
+</ul></div>
+<div class="full"><h3>Linked Data and JSON-LD</h3><ul>
+<li>Berners-Lee's 4 principles: URIs as names; HTTP URIs so they can be looked up; return useful info (RDF, SPARQL) when looked up; link to other URIs. (Data repurposing is an advantage, not a principle; CSV is not one.)</li>
+<li>5 stars: ★ on the web with an <b>open licence</b>; ★★ machine-readable; ★★★ <b>non-proprietary</b> format; ★★★★ RDF/SPARQL with URIs; ★★★★★ linked to others' data. Many lifecycles exist (e.g. generate → validate → publish → query → enhance).</li>
+<li>Data dump: old data, high bandwidth, high availability, cost on client. SPARQL endpoint: live, low bandwidth, low availability, cost on server.</li>
+<li>JSON-LD: <code>@context</code> maps terms (and prefixes) to IRIs; <code>@id</code> names a node (same IRI in another graph = same node); <code>@type</code> gives the class, or in the context <code>"@type":"@id"</code> makes a string value an IRI, <code>"@type":"xsd:float"</code> types a literal. A plain string stays a string even if it starts with https://. Keys not mapped in the context are dropped. Embed with <code>&lt;script type="application/ld+json"&gt;</code>; schema.org types inherit properties (Thing → CreativeWork → Course).</li>
+<li>Looking up <code>…/otter#record</code> requests <code>/otter</code>; the fragment stays in the client, and the returned document can describe <code>#record</code>.</li>
+</ul></div><div class="full"><h3>Also worth knowing</h3><ul>
+<li>JSON Schema: string-or-null is most directly <code>anyOf: [{"type":"string"},{"type":"null"}]</code> (or <code>"type": ["string","null"]</code>). <code>{"type":"integer","minimum":0,"maximum":130}</code> accepts 131 values (both ends included).</li>
+<li>The SOAP <b>service registry</b> (UDDI) holds machine-readable service descriptions so requesters can discover providers. WSDL <b>binding</b> = protocol and message format; <b>portType</b> = operations.</li>
+<li>REST GETs benefit from HTTP caching; SOAP calls are POSTs to one endpoint and are not cached. SOAP is not limited to HTTP.</li>
+<li>SPARQL extras: <code>OPTIONAL { … }</code> keeps a row even when that part does not match (variables left unbound); <code>FILTER(…)</code> removes rows by a condition; <code>BIND(expr AS ?v)</code> creates a value.</li>
+<li>Common vocabularies: FOAF (people), Dublin Core (documents and metadata), schema.org (search engines), SKOS (concept schemes). <code>owl:sameAs</code> = two IRIs for one individual; <code>owl:equivalentClass</code> / <code>owl:equivalentProperty</code> for classes and properties.</li>
+<li><b>Cool URIs</b>: looking up an IRI for a non-document thing returns <b>303 See Other</b> pointing at a document about it (or use a #fragment IRI).</li>
+<li>Rating datasets: scanned PDF under an open licence ★; Excel ★★; CSV ★★★; anything under a restrictive or non-open licence gets <b>no stars</b> as open data.</li>
+</ul></div>`},
+{id:'scope',extra:1,name:'Exam scope',sub:'',lead:'What the exam does and does not assess, week by week.',notes:`<div class="full"><h3>What the exam covers</h3>
+<p>This summary comes from the unofficial kclmaths revision site, compiled from the Week 12 revision session for 4CCS1WEB (the same content is 5CCS2INS for Year 2 CS). Check the official KEATS announcements to be sure.</p>
+<ul>
+<li>Format: computer-based KEATS exam, 15–20 questions, 2 hours, 85% of the module. No Wireshark questions (that is the 15% coursework).</li>
+<li><b>Week 1</b> in: network-layer architecture, aims of IP, routing with simple strategies, what distance-vector vs link-state protocols exchange, ICMP with ping and traceroute. <b>Out:</b> bits/bases conversion, processes and concurrency, the Dijkstra and Bellman–Ford algorithms themselves.</li>
+<li><b>Week 2</b> all in: transport-layer role, what TCP adds to IP, sessions, three-way handshake, outline of flow control.</li>
+<li><b>Week 3</b> all in: UDP vs TCP, HTTP message structure and key headers, status codes, resources.</li>
+<li><b>Week 4</b> in: methods and stateful resources, REST principles, cookies. <b>Out:</b> content negotiation.</li>
+<li><b>Week 5</b> in: network attacks (spoofing, DoS, routing attacks), TLS (confidentiality, integrity, authentication), hash functions for authentication. <b>Out:</b> encryption schemes and key-exchange protocols including Diffie–Hellman, dictionary attacks.</li>
+<li><b>Weeks 7–11</b>: no exclusions published, so everything is in scope. Fragmentation is not mentioned either way, so revise it.</li>
+</ul>
+<p class="tip">Practice papers can still include out-of-scope items (one mock includes Diffie–Hellman and binary conversion). Know them briefly, but spend your time on the "in" list.</p></div>`},
+{id:'past',extra:1,name:'Your weekly quizzes',sub:'',lead:'Every question from your KEATS quiz screenshots, in order by week. Fill-in-the-box questions have been turned into multiple choice.',notes:''},
+{id:'mock',extra:1,name:'Mock exam',sub:'',lead:'The 1 December mock exam, all 21 questions, in the original order and wording.',notes:''}
+];
+
+const Q=[
+// NETWORK
+{s:'net',q:'Consider the IP address <code>172.16.93.140/21</code>. What is the value of byte b3 in its subnet mask?',o:['93','240','248','252','None of the other options'],a:[2],e:'/21 = 8 + 8 + 5 ones. The third byte is 11111000 = 248. The mask is 255.255.248.0; the address bytes never appear in it.'},
+{s:'net',q:'For <code>172.16.93.140/21</code>, how many usable host addresses does the network have?',o:['2048','2046','2044','1022'],a:[1],e:'2^(32−21) = 2048 addresses, minus the network and broadcast addresses = 2046.'},
+{s:'net',q:'What is the broadcast address of the network containing <code>172.16.93.140/21</code>?',o:['172.16.93.255','172.16.88.255','172.16.95.255','172.16.255.255'],a:[2],e:'93 AND 248 = 88, so the network is 172.16.88.0. Setting the 11 host bits to 1 gives 172.16.95.255 (88 + 7 = 95).'},
+{s:'net',q:'How would you describe the IP address <code>192.168.4.7</code>?',o:['loopback device','private','broadcast'],a:[1],e:'192.168.0.0/16 is a private range. Loopback is 127.0.0.0/8; broadcast is 255.255.255.255 or a network\'s all-ones host address.'},
+{s:'net',q:'An IP datagram is 1124 bytes long (including a 20-byte header), and the MTU is 380. How many fragments are required?',o:['2','3','4','5'],a:[2],e:'Data = 1104 bytes. Each fragment carries at most 380 − 20 = 360 bytes (a multiple of 8). 1104 ÷ 360 = 3.07, so 4 fragments. Forgetting the headers gives the wrong answer 3.'},
+{s:'net',q:`A router has this table:<div class="scroll"><table><tr><th>Line</th><th>Destination</th><th>Netmask</th><th>Gateway</th><th>Iface</th></tr><tr><td>line1</td><td>0.0.0.0</td><td>0.0.0.0</td><td>10.1.0.1</td><td>eth0</td></tr><tr><td>line2</td><td>82.14.0.0</td><td>255.255.0.0</td><td>10.1.0.7</td><td>eth1</td></tr><tr><td>line3</td><td>82.14.64.0</td><td>255.255.192.0</td><td>10.1.0.9</td><td>eth2</td></tr><tr><td>line4</td><td>82.14.96.0</td><td>255.255.248.0</td><td>10.1.0.12</td><td>eth1</td></tr></table></div>Which entry determines the next hop for destination <code>82.14.99.200</code>?`,o:['line1','line2','line3','line4','None of the other options'],a:[3],e:'line2 (/16), line3 (/18, covers 82.14.64–127) and line4 (/21, covers 82.14.96–103) all match. The longest prefix wins: line4, next hop 10.1.0.12.'},
+{s:'net',q:'Using the same table, to which next-hop address is a packet for <code>82.14.130.5</code> forwarded?',o:['10.1.0.1','10.1.0.7','10.1.0.9','10.1.0.12','255.255.0.0'],a:[1],e:'130 is outside line3 (64–127) and line4 (96–103). Only line2 (82.14.0.0/16) matches, so the gateway is 10.1.0.7. A netmask is never a next hop.'},
+{s:'net',q:'Select ALL correct statements about TTL.',m:1,o:['Every router that forwards a packet decreases its TTL.','TTL is the number of seconds a packet may stay in the network.','A router receiving a packet with TTL ≤ 1 discards it and sends ICMP Time Exceeded to the source.','Traceroute exploits TTL by sending probes with increasing TTL values.','TTL is the time a sender waits for an acknowledgement before retransmitting.'],a:[0,2,3],e:'TTL is a hop counter that stops packets looping forever. The retransmission timer belongs to TCP, not IP.'},
+{s:'net',q:'An average round trip reported by ping is 1.3 ms. What is the likely nature of the communication?',o:['localhost','local area network','national','inter-continental'],a:[1],e:'About 1 ms is typical inside a LAN. Localhost is under 0.1 ms, within a country tens of ms, across continents 100 ms or more.'},
+{s:'net',q:'Select ALL correct statements about IP.',m:1,o:['IP is connectionless and best effort.','Fragments can be reassembled by any router on the path.','IP can ask the sender to resend a missing fragment.','The minimum IPv4 header is 20 bytes.','A datagram can be at most 65,535 bytes long.'],a:[0,3,4],e:'Only the destination reassembles (fragments may take different routes), and IP has no way to request missing pieces: the whole datagram is lost.'},
+{s:'net',q:'Which organisation delegates IP address blocks to Regional Internet Registries such as RIPE NCC?',o:['IETF','IANA','W3C','ICANN\'s DNS root servers'],a:[1],e:'IANA manages the global address space and port numbers and delegates address blocks to the RIRs, which delegate to ISPs.'},
+// TRANSPORT
+{s:'tcp',q:'A client (ISN 5000) connects to a server (ISN 9000). After the handshake the client sends a 120-byte request; the server replies with one 300-byte segment; the client receives it and then initiates termination. What is the sequence number of the client\'s FIN?',o:['5120','5121','5122','9301','None of the other options'],a:[1],e:'SYN uses 5000. Data occupies 5001–5120. The next sequence number, used by the FIN, is 5121.'},
+{s:'tcp',q:'In the same scenario, what acknowledgement number is in the client\'s final ACK of the session?',o:['9300','9301','9302','5122','None of the other options'],a:[2],e:'Server SYN = 9000, data 9001–9300, server FIN seq = 9301. The client acknowledges the FIN with 9302 (a FIN uses one sequence number).'},
+{s:'tcp',q:'A sender sends a segment with bytes indexed 30200–30659. All earlier data has arrived. What acknowledgement number does the receiver return?',o:['30659','30660','30200','460'],a:[1],e:'The ACK is the next byte expected: 30659 + 1 = 30660. The segment holds 460 bytes.'},
+{s:'tcp',q:'The first data segment of a long transfer has sequence number 1,000,000 and the final acknowledgement number is 1,500,001. How many bytes were received?',o:['499,999','500,000','500,001','1,500,001','None of the other options'],a:[2],e:'Bytes = final ACK − first sequence number = 1,500,001 − 1,000,000 = 500,001.'},
+{s:'tcp',q:'What is the size of a port field in a TCP or UDP header?',o:['8 bits','16 bits','32 bits','48 bits'],a:[1],e:'16 bits, so ports run 0–65535. 32 bits is the size of the sequence and acknowledgement numbers.'},
+{s:'tcp',q:'A receiver has sent ACK=8001, WIN=0. Its application then reads 2 KB from the buffer. How does it notify the sender?',o:['ACK=8001, WIN=−1','ACK=10049, WIN=0','ACK=8001, WIN=2048','It sends a SYN to reset the window'],a:[2],e:'No new data has arrived, so the ACK number stays the same; only the advertised window changes.'},
+{s:'tcp',q:'Select ALL correct statements about flow control and window updates.',m:1,o:['A window of 0 tells the sender to stop sending data.','If a window update is lost, the sender\'s persist timer eventually triggers a zero-window probe.','The window size field is in the IP header.','The window advertises how many more bytes the receiver can accept.'],a:[0,1,3],e:'The window field is in the TCP header. The persist timer stops both sides waiting forever after a lost update.'},
+{s:'tcp',q:'With an Ethernet MTU of 1500 bytes, IPv4 and no options, what is the usual MSS?',o:['1500','1480','1460','1440'],a:[2],e:'1500 − 20 (IP header) − 20 (TCP header) = 1460 bytes of TCP data.'},
+{s:'tcp',q:'Select the correct statement about MSS.',o:['MSS is negotiated at any time during the connection.','MSS must be the same in both directions.','Each side declares its MSS in its SYN segment during the three-way handshake.','MSS is set by the router with the smallest MTU.'],a:[2],e:'MSS is an option carried only in SYN segments; each side tells the other what it is willing to receive, so it can differ by direction.'},
+{s:'tcp',q:'A sender transmits 1000-byte segments starting at bytes 1000, 2000, 3000, 4000 and 5000. The segment starting at 2000 is lost; the rest arrive. Select ALL correct statements.',m:1,o:['The receiver replies ACK=2000 to each later segment.','After three duplicate ACKs the sender retransmits the segment starting at 2000.','The receiver sends ACK=6000 once all segments except 2000 arrive.','Once the missing segment arrives, the receiver can send ACK=6000.'],a:[0,1,3],e:'Cumulative ACKs cannot skip the gap, so the receiver repeats ACK=2000 (duplicates). Fast retransmit fills the gap, after which one ACK=6000 covers everything.'},
+{s:'tcp',q:'Select ALL correct statements about UDP.',m:1,o:['Its header is 8 bytes.','It guarantees in-order delivery.','Each datagram keeps its message boundaries.','It includes a checksum.','It needs a handshake before sending.','QUIC is built on top of it.'],a:[0,2,3,5],e:'UDP adds ports, length and checksum only. Reliability, ordering and connections must come from the application or a protocol above (like QUIC).'},
+{s:'tcp',q:'Select ALL the correct statements.',m:1,o:['TCP provides multiplexing via port numbers.','TCP preserves application message boundaries (framing).','A TCP connection fixes the route every segment takes.','TCP\'s checksum covers the payload as well as the header.','HTTP is a transport-layer protocol.'],a:[0,3],e:'TCP is a byte stream (no framing), segments are routed independently, and HTTP sits above the transport layer.'},
+{s:'tcp',q:'In which TCP state is a server after sending SYN-ACK and before receiving the final ACK?',o:['LISTEN','SYN SENT','SYN RECEIVED','ESTABLISHED'],a:[2],e:'LISTEN → (SYN arrives, SYN-ACK sent) → SYN RECEIVED → (ACK arrives) → ESTABLISHED.'},
+// WEB
+{s:'web',q:'A browser shows <code>https://shop.example.co.uk:8443/basket/items?sort=price&amp;page=2#summary</code>. What is the request target in the request line?',o:['https://shop.example.co.uk:8443/basket/items','/basket/items?sort=price&amp;page=2','/basket/items?sort=price&amp;page=2#summary','shop.example.co.uk:8443'],a:[1],e:'Origin-form is path + query. The authority goes in the Host header, the scheme is implied by the TLS connection, and the fragment is never sent.'},
+{s:'web',q:'For the same URI, what is the part <code>shop.example.co.uk:8443</code>?',o:['scheme','authority','path information','query string'],a:[1],e:'Authority = host plus optional port.'},
+{s:'web',q:'A client sends <code>POST /orders</code> and the server creates <code>/orders/55</code>. It wants the browser to follow the Post/Redirect/Get pattern. Which response is correct?',o:['201 Created with Content-Location: /orders/55','303 See Other with Location: /orders/55','202 Accepted with Location: /orders/55','303 See Other with Location: /orders','None of the other options'],a:[1],e:'303 tells the browser to GET the URL in the Location header. That stops a refresh resubmitting the POST.'},
+{s:'web',q:'A client sends <code>DELETE /items/9</code> twice. The first returns 204, the second 404. Select ALL correct statements.',m:1,o:['DELETE is not idempotent because the responses differ.','DELETE is idempotent: the server state is the same after one or two calls.','DELETE is safe.','204 means success with no body.'],a:[1,3],e:'Idempotence is about the effect on the server, not the response. DELETE changes state, so it is not safe.'},
+{s:'web',q:'Select ALL methods that are both safe and idempotent.',m:1,o:['GET','PUT','HEAD','OPTIONS','POST','PATCH'],a:[0,2,3],e:'PUT is idempotent but not safe; POST and PATCH are neither (PATCH may be made idempotent but is not guaranteed).'},
+{s:'web',q:'Which status code best fits: a valid request fails because the database is temporarily down?',o:['400','404','500','503'],a:[3],e:'503 Service Unavailable means the server is temporarily unable to fulfil the request. 500 is a generic unexpected server error.'},
+{s:'web',q:'A logged-in student tries to edit their own grade and the server refuses. Which status code fits best?',o:['401 Unauthorized','403 Forbidden','404 Not Found','303 See Other'],a:[1],e:'The user is authenticated, so this is an authorisation failure: 403. 401 means "we don\'t know who you are".'},
+{s:'web',q:'What is the Base64 encoding of the ASCII text <code>Cat</code>?',o:['Q2F0','Q2F0==','Y2F0','Q2Fu'],a:[0],e:'01000011 01100001 01110100 → 010000|110110|000101|110100 → 16, 54, 5, 52 → Q, 2, F, 0. Three bytes need no padding.'},
+{s:'web',q:'What is the Base64 encoding of the 16 bits <code>1011010000111111</code>?',o:['tD8','tD8=','tD8==','LQ/'],a:[1],e:'Pad to 18 bits: 101101|000011|111100 → 45, 3, 60 → t, D, 8. Two input bytes give three characters plus one =.'},
+{s:'web',q:'An input of exactly 7 bytes is Base64-encoded. How many padding characters appear?',o:['0','1','2','3'],a:[2],e:'7 = 3 + 3 + 1. A final group of one byte gives two characters plus ==. The output is 12 characters.'},
+{s:'web',q:'Select ALL correct statements.',m:1,o:['<code>urn:isbn:9780131103627</code> is a URI but not a URL.','<code>/report.pdf</code> guarantees the response is a PDF.','The Content-Type header tells the client how to interpret the body.','Every URL is a URI.'],a:[0,2,3],e:'URIs are opaque: the media type comes from Content-Type, not the path.'},
+{s:'web',q:'In <code>Content-Type: text/html; charset=utf-8</code>, what is <code>charset=utf-8</code>?',o:['The subtype','A parameter','A separate header','The media type'],a:[1],e:'type/subtype; parameter. The parameter says which character encoding turns the bytes into text.'},
+// ARCH + SECURITY
+{s:'arch',q:'What is the intermediary that sits in front of web servers, receives client requests and forwards them to those servers, typically for load balancing, caching and security?',o:['Forward proxy','Cache','Gateway (reverse proxy)','Router'],a:[2],e:'The site owner places a gateway/reverse proxy in front of its servers. A forward proxy is chosen by clients.'},
+{s:'arch',q:'Select ALL correct statements about caches.',m:1,o:['Caches can be deployed in a client, a proxy, a gateway or a server.','Caches are exclusively a browser feature.','GET responses are normally cacheable; POST responses only when explicitly marked.','Caching mainly addresses the scalability concern.'],a:[0,2,3],e:'Any component of the architecture can hold a cache.'},
+{s:'arch',q:'Referring to HATEOAS, select ALL correct statements.',m:1,o:['Representations include links telling the client what it can do next.','HATEOAS is a standard specification for building hypertext systems.','HATEOAS is an HTTP header.','It reduces coupling: clients follow links instead of hard-coding URLs.'],a:[0,3],e:'HATEOAS is one constraint of the REST style. Links can travel in a Link header, but HATEOAS itself is not a header.'},
+{s:'arch',q:'In an idealistic REST view, which method creates a new resource in a collection such as <code>/orders</code>?',o:['GET','POST','DELETE','OPTIONS'],a:[1],e:'POST to the collection creates a member. PUT replaces a resource at a known URI.'},
+{s:'arch',q:'True or false: a web session lasts as long as the TCP connection on which it started.',o:['True','False'],a:[1],e:'A web session is an application idea carried by cookies or tokens across many requests and many TCP connections.'},
+{s:'arch',q:'Select ALL correct statements about cookies.',m:1,o:['The server sends Set-Cookie; the browser returns Cookie on later requests.','A session-ID cookie usually holds the user\'s data itself.','Server-side session storage conflicts with REST statelessness.','Strictly necessary cookies need consent under PECR.'],a:[0,2],e:'A session ID is a key to state kept on the server. Strictly necessary cookies are exempt from consent; tracking cookies are not.'},
+{s:'arch',q:'Encrypt <code>WEB</code> with a Caesar cipher using key 3.',o:['ZHE','TBY','ZHD','XFC'],a:[0],e:'Shift each letter three places forward: W→Z, E→H, B→E.'},
+{s:'arch',q:'Diffie–Hellman with q = 11, g = 2. Alice picks x = 3, Bob picks y = 4. What is the shared key?',o:['3','4','5','8'],a:[1],e:'Alice sends 2³ mod 11 = 8; Bob sends 2⁴ mod 11 = 5. Alice: 5³ = 125 mod 11 = 4. Bob: 8⁴ = 4096 mod 11 = 4.'},
+{s:'arch',q:'Select the correct statement.',o:['TLS always authenticates both client and server.','TLS always authenticates the client, and optionally the server.','TLS always authenticates the server, and optionally the client.'],a:[2],e:'The server always presents a certificate. Client certificates (mutual TLS) are optional.'},
+{s:'arch',q:'On which port does HTTPS run by default?',o:['80','433','443','8443'],a:[2],e:'443. HTTP is 80. 433 is a common slip.'},
+{s:'arch',q:'Is the confidentiality of the participants of an HTTPS interaction fully preserved?',o:['Yes, because TLS encrypts everything after the handshake.','No, because TLS records travel in IP datagrams whose headers, including source and destination addresses, are in clear.'],a:[1],e:'TLS hides content, path and headers, but IP addresses, sizes and timing stay visible.'},
+{s:'arch',q:'A request contains <code>Authorization: Basic bGVvOnRlYTRUd28=</code>. What is the password?',o:['leo','tea4Two','bGVvOnRlYTRUd28','leo:tea4Two'],a:[1],e:'Decoding gives leo:tea4Two. Username before the colon, password after.'},
+{s:'arch',q:'A login form posts <code>username=alice&amp;password=pass1</code> to an HTTP (not HTTPS) authorisation server. Select ALL true statements.',m:1,o:['An attacker on the network could read the password without breaking any encryption.','application/x-www-form-urlencoded protects the body.','An attacker could modify the request in transit.','This is HTTP Basic authentication.','The authorisation server should use HTTPS too.'],a:[0,2,4],e:'Form encoding only escapes characters; nothing is encrypted. Basic auth would use an Authorization header.'},
+{s:'arch',q:'What is the purpose of the nonce in HTTP Digest authentication?',o:['To encrypt the response body','To stop a captured hash being replayed later','To identify the realm','To carry the username'],a:[1],e:'The client hashes its credentials with a fresh nonce each time, so an old hash is useless. Digest still leaves the content unencrypted.'},
+{s:'arch',q:'Select ALL correct statements about OAuth 2.0 and OpenID Connect.',m:1,o:['OAuth 2.0 issues access tokens for delegated access.','OAuth 2.0 requires the client app to know the user\'s password.','OpenID Connect adds an ID token that says who the user is.','An access token can be limited in scope and revoked.'],a:[0,2,3],e:'The whole point of OAuth is that the app never sees the password.'},
+// MARKUP & CLIENT
+{s:'mark',q:'Six possible XML tags: 1. <code>&lt;_draft&gt;</code> 2. <code>&lt;item-2&gt;</code> 3. <code>&lt;2item&gt;</code> 4. <code>&lt;first name&gt;</code> 5. <code>&lt;Price.GBP&gt;</code> 6. <code>&lt;/&gt;</code>. Which are valid XML tag names?',o:['1, 2, 5','1, 2, 3, 5','2, 4, 5','1, 2, 4, 5, 6'],a:[0],e:'Names may start with a letter or underscore and contain letters, digits, - _ and . but no spaces; they cannot start with a digit or be empty.'},
+{s:'mark',q:'Select ALL correct statements about markup languages.',m:1,o:['XML comments are ignored by parsers.','XML tags are case-insensitive.','An empty element can be written as <code>&lt;NAME/&gt;</code>.','An XML document can be seen as a kind of HTML document.','XSD schema documents are themselves written in XML.','XML documents can only be validated with JSON Schema.'],a:[0,2,4],e:'XML is case-sensitive, is not HTML, and is validated with DTD, XSD, RELAX NG or Schematron.'},
+{s:'mark',q:'Which text is well-formed XML?',o:['<code>&lt;a&gt;&lt;b&gt;x&lt;/a&gt;&lt;/b&gt;</code>','<code>&lt;a&gt;Fish &amp;amp; chips&lt;/a&gt;</code>','<code>&lt;a&gt;Fish &amp; chips&lt;/a&gt;</code>','<code>&lt;a id=3&gt;x&lt;/a&gt;</code>'],a:[1],e:'Overlap, a bare & and an unquoted attribute all break well-formedness.'},
+{s:'mark',q:`In this document, which namespace is <code>points</code> in?<pre>&lt;order xmlns="http://shop.example/ns"&gt;
+  &lt;customer xmlns:loy="http://loyalty.example/ns"&gt;
+    &lt;loy:points&gt;350&lt;/loy:points&gt;
+  &lt;/customer&gt;
+&lt;/order&gt;</pre>`,o:['http://shop.example/ns','http://loyalty.example/ns','No namespace','Both'],a:[1],e:'The loy: prefix binds points to the loyalty URI. order and customer are in the default shop namespace.'},
+{s:'mark',q:'A form sends <code>town=New+York&amp;zip=10001</code>. Which snippet would produce it?',o:['<code>&lt;input value="town" type="text"/&gt;&lt;input value="zip" type="text"/&gt;</code>','<code>&lt;input name="town" type="text"/&gt;&lt;input name="zip" type="text"/&gt;</code>','<code>&lt;submit form name="town" name2="zip"/&gt;</code>','None of the options'],a:[1],e:'The name attribute becomes the key; the typed text (New York, space → +) becomes the value.'},
+{s:'mark',q:'Select ALL correct statements about HTML forms.',m:1,o:['Form data is only encoded when POST is used.','size="100" limits the field to 100 characters.','A select with multiple sends its name once for each selected option.','Uploading files needs method="post" and enctype="multipart/form-data".','Forms can only contain input elements.'],a:[2,3],e:'GET encodes too (into the URL). size is visible width; maxlength limits characters. Forms also hold textarea, select, button, label, fieldset.'},
+{s:'mark',q:'Select ALL elements used to define a table and its parts.',m:1,o:['&lt;table&gt;','&lt;tr&gt;','&lt;td&gt;','&lt;th&gt;','&lt;tc&gt;','&lt;ol&gt;'],a:[0,1,2,3],e:'There is no tc element; ol is an ordered list.'},
+{s:'mark',q:'True or false: the &lt;head&gt; element is where you put the visible content of the page.',o:['True','False'],a:[1],e:'head holds metadata such as title and links to CSS; visible content goes in body.'},
+{s:'mark',q:'Given <code>document.getElementById("out").innerHTML = 2+2+"2";</code> what is displayed?',o:['222','42','6','None of the options'],a:[1],e:'Left to right: 2+2 = 4 (numbers), then 4 + "2" = "42" (string).'},
+{s:'mark',q:'Select ALL TRUE statements about JavaScript.',m:1,o:['It can run on the server side.','It is strongly and statically typed.','It is interpreted (browsers use JIT compilation).','It is case-insensitive.','Code goes in the &lt;script&gt; element.'],a:[0,2,4],e:'JavaScript is dynamically typed and case-sensitive.'},
+{s:'mark',q:'Which of these is valid JSON?',o:[`<code>{'name': 'Kai'}</code>`,'<code>{"name": "Kai", }</code>','<code>{"name": "Kai", "tags": ["a", "b"], "boss": null}</code>','<code>{name: "Kai"} // user</code>'],a:[2],e:'JSON requires double-quoted keys and strings, has no trailing commas and no comments.'},
+{s:'mark',q:'Select ALL true statements about JSON.',m:1,o:['JSON is more verbose than XML.','Date is a JSON data type.','Arrays are datatypes of both JSON and JavaScript objects.','JSON is language-independent.','JSON is a binary format.'],a:[2,3],e:'JSON is text, less verbose than XML, and dates are stored as strings.'},
+{s:'mark',q:'Complete the table. Key <code>"available"</code>, value ___, datatype boolean.',o:['"true"','true','True','yes'],a:[1],e:'A JSON boolean is the bare word true or false. "true" in quotes is a string.'},
+{s:'mark',q:'Select ALL correct statements about AJAX.',m:1,o:['AJAX is a programming language.','Only XML, JSON and HTML can be used as its data format.','Its main objective is asynchronous requests that update part of a page without a reload.','The XMLHttpRequest object lets clients exchange data with servers asynchronously.','readyState 4 means the request is done.'],a:[2,3,4],e:'AJAX is a group of technologies and can carry any format.'},
+{s:'mark',q:'True or false: the status property of an XMLHttpRequest reports changes in the state of the request.',o:['True','False'],a:[1],e:'readyState (0–4) and onreadystatechange track the request state. status holds the HTTP status code.'},
+{s:'mark',q:'A fetch to a URL returns 404. What happens in <code>fetch(url).then(r =&gt; r.json()).catch(e =&gt; …)</code>?',o:['The catch runs because 404 is an error.','The promise resolves; the code must check r.ok itself.','fetch retries automatically.','The browser shows an alert.'],a:[1],e:'fetch only rejects on network failure. An HTTP error status still resolves.'},
+// WEB SERVICES + SEMANTIC
+{s:'ws',q:'Which arrays pass <code>{ "type": "array", "items": { "type": "string" } }</code>? Arrays: 1) <code>[]</code> 2) <code>["a", 1]</code> 3) <code>["a", "b"]</code> 4) <code>[null]</code>',m:1,o:['1','2','3','4','None of the options'],a:[0,2],e:'Every element must be a string. An empty array has no elements to fail.'},
+{s:'ws',q:'Which arrays pass <code>{ "type": "array", "contains": { "type": "integer", "minimum": 10 } }</code>? 1) <code>[1, 2, 30]</code> 2) <code>[1, 2]</code> 3) <code>[]</code> 4) <code>["10"]</code>',m:1,o:['1','2','3','4','None of the options'],a:[0],e:'contains needs at least one integer ≥ 10. "10" is a string.'},
+{s:'ws',q:`Schema: <code>{"type":"array","items":[{"type":"number"},{"type":"string","enum":["Rd","St"]}],"additionalItems":false}</code>. Which arrays pass? 1) <code>[5, "Rd"]</code> 2) <code>[5]</code> 3) <code>[5, "Rd", "X"]</code> 4) <code>["5", "St"]</code> 5) <code>[5, "Ave"]</code>`,m:1,o:['1','2','3','4','5'],a:[0,1],e:'Tuple validation checks by position; shorter arrays pass. additionalItems:false rejects a third element. "5" is not a number; "Ave" is not in the enum.'},
+{s:'ws',q:`Schema: <code>{"type":"object","properties":{"name":{"type":"string"},"age":{"type":"integer"}},"required":["name"]}</code>. Which objects pass? 1) <code>{"name":"Ana"}</code> 2) <code>{"age":20}</code> 3) <code>{"name":"Ana","age":"20"}</code> 4) <code>{"name":"Ana","city":"Leeds"}</code>`,m:1,o:['1','2','3','4'],a:[0,3],e:'2 lacks the required name; 3 has age as a string. Extra keys are allowed unless additionalProperties is false.'},
+{s:'ws',q:'A value of 0 is checked against <code>{ "type": "number", "exclusiveMinimum": 0 }</code>. Result?',o:['Valid','Invalid'],a:[1],e:'exclusiveMinimum means strictly greater than. minimum: 0 would accept it.'},
+{s:'ws',q:'The value 7 is checked against <code>{ "oneOf": [ {"type":"number"}, {"type":"integer"} ] }</code>. Result?',o:['Valid','Invalid'],a:[1],e:'7 matches both subschemas, and oneOf demands exactly one. With anyOf it would be valid.'},
+{s:'ws',q:'Select ALL options that a JSON Schema can NOT check.',m:1,o:['Incorrect data structure','Correct data types','Errors in the meaning of data','Missing required data','None of the options'],a:[2],e:'Schemas check types, structure and required data, never meaning.'},
+{s:'ws',q:'Select ALL basic types defined by JSON Schema.',m:1,o:['null','array','float','object','boolean','char','string'],a:[0,1,3,4,6],e:'The others are number and integer. There is no float or char type.'},
+{s:'ws',q:'What is NOT part of a SOAP message?',o:['Envelope','Header','Body','Footer','Fault'],a:[3],e:'Envelope contains an optional Header and a Body; the Body may contain a Fault.'},
+{s:'ws',q:'Which WSDL element describes the operations a service can perform?',o:['types','message','portType','binding'],a:[2],e:'types = XSD data types; message = data for each operation; binding = protocol and format.'},
+{s:'ws',q:'Select ALL correct statements comparing SOAP and REST.',m:1,o:['SOAP is a protocol; REST is an architectural style.','SOAP supports many formats including JSON.','REST responses can be cached.','SOAP can run over SMTP as well as HTTP.','REST is function-driven, SOAP resource-driven.'],a:[0,2,3],e:'SOAP is XML only and function-driven; REST is resource-driven.'},
+{s:'ws',q:'What feature lets a service provider and its client be written in different programming languages?',o:['Language transparency','Deployability','Usability','Reusability'],a:[0],e:'They share a common data format (XML, JSON), so the languages on each side do not matter.'},
+{s:'ws',q:`Given:<pre>:Person a owl:Class .
+:Student a owl:Class ; rdfs:subClassOf :Person .
+:Lecturer a owl:Class ; rdfs:subClassOf :Person .
+:PhDStudent a owl:Class ; rdfs:subClassOf :Student .
+:Module a owl:Class .
+:teaches a owl:ObjectProperty ; rdfs:domain :Lecturer ; rdfs:range :Module .
+:credits a owl:DatatypeProperty ; rdfs:domain :Module ; rdfs:range xsd:integer .
+:ana a owl:NamedIndividual , :PhDStudent .
+:INS a owl:NamedIndividual , :Module ; :credits 15 .
+:leo a owl:NamedIndividual , :Lecturer ; :teaches :INS .</pre>How many classes have subclasses?`,o:['1','2','3','5'],a:[1],e:':Person (Student, Lecturer) and :Student (PhDStudent).'},
+{s:'ws',q:'In the same ontology, with a reasoner, which classes is <code>:ana</code> an instance of?',m:1,o:[':PhDStudent',':Student',':Person',':Lecturer',':Module'],a:[0,1,2],e:'Subclass relations are transitive: PhDStudent ⊂ Student ⊂ Person.'},
+{s:'ws',q:'In the same ontology, true or false: only one individual has a datatype property value.',o:['True','False'],a:[0],e:':INS has :credits 15. :leo has an object property; :ana has none.'},
+{s:'ws',q:'In the same ontology, a new triple <code>:sam :teaches :INS .</code> is added. What can a reasoner infer?',o:['Nothing, because :sam has no type','<code>:sam a :Lecturer</code> (and so :Person)','<code>:sam a :Module</code>','The data is inconsistent'],a:[1],e:'The domain of :teaches is :Lecturer, so any subject of :teaches is inferred to be a Lecturer.'},
+{s:'ws',q:`Data: <code>ex:amir foaf:knows ex:bea . ex:bea foaf:knows ex:cal . ex:amir foaf:interest "chess" . ex:cal foaf:interest "jazz" .</code><br>What does <code>SELECT ?x ?y WHERE { ?x foaf:knows ?y . ?y foaf:interest ?i }</code> return?`,o:['ex:amir, ex:bea','ex:bea, ex:cal','both rows','"chess", "jazz"'],a:[1],e:'Only the pair where ?y has an interest matches: bea knows cal, and cal likes jazz. bea has no interest, so amir–bea drops out.'},
+{s:'ws',q:'Same data. What does <code>SELECT ?p WHERE { { ex:amir foaf:knows ?p } UNION { ex:bea foaf:knows ?p } }</code> return?',o:['ex:bea','ex:cal','ex:bea, ex:cal','ex:amir, ex:bea'],a:[2],e:'UNION returns the results of both patterns.'},
+{s:'ws',q:'True or false: <code>ex:Painter owl:equivalentClass foaf:Person</code> states that "one thing a person can be is a painter".',o:['True','False'],a:[1],e:'Equivalence means every person is a painter and every painter a person. "Can be" would be <code>ex:Painter rdfs:subClassOf foaf:Person</code>.'},
+{s:'ws',q:`How many RDF statements are embedded?<pre>&lt;div resource="https://example.org/books/dune"&gt;
+  &lt;h2 property="http://purl.org/dc/terms/title"&gt;Dune&lt;/h2&gt;
+  &lt;p&gt;By &lt;a property="http://purl.org/dc/terms/creator"
+        href="https://example.org/people/herbert"&gt;Frank Herbert&lt;/a&gt;&lt;/p&gt;
+  &lt;span&gt;Published 1965&lt;/span&gt;
+&lt;/div&gt;</pre>`,o:['1','2','3','4'],a:[1],e:'One per property attribute. The span has none, so 1965 is not a triple.'},
+{s:'ws',q:'In that fragment, select ALL that match the extracted RDF.',m:1,o:['The book IRI is the subject of both triples.','The page URL is the subject of the title triple.','The object of the creator triple is https://example.org/people/herbert.','Changing the link text to "F. Herbert" changes the creator triple.'],a:[0,2],e:'resource sets the subject for everything inside the div. A link\'s object is its href, so the text does not matter.'},
+{s:'ws',q:`Count the triples:<pre>ex:kim ex:likes ex:tea , ex:jazz ;
+       ex:age 30 ;
+       a ex:Person .</pre>`,o:['2','3','4','5'],a:[2],e:'likes tea, likes jazz (comma = same subject and predicate), age 30, and rdf:type Person.'},
+{s:'ws',q:'Select ALL that are principles of Linked Data.',m:1,o:['Use URIs as names for things.','Data should be available in CSV.','Use HTTP URIs so people can look them up.','Include links to other URIs.','Data repurposing.'],a:[0,2,3],e:'The fourth principle is to return useful information (RDF, SPARQL) on lookup. Repurposing is an advantage.'},
+{s:'ws',q:'True or false: five-star Linked Open Data may be distributed in a proprietary format.',o:['True','False'],a:[1],e:'The third star requires a non-proprietary format (e.g. CSV not Excel), and every higher star includes the lower ones.'},
+{s:'ws',q:'Which publishing option gives live data and low bandwidth, but puts the cost on the server and has lower availability?',o:['Data dump','SPARQL endpoint','Linked Data documents','A zip archive'],a:[1],e:'A dump is the reverse: stale data, high bandwidth, high availability, cost on the client.'},
+{s:'ws',q:`Given this JSON-LD, select ALL correct statements.<pre>{
+ "@context": {
+  "ex": "http://example.org/vocab#",
+  "name": "ex:name",
+  "homepage": {"@id": "ex:homepage", "@type": "@id"},
+  "price": {"@id": "ex:price",
+            "@type": "http://www.w3.org/2001/XMLSchema#decimal"}
+ },
+ "@id": "http://example.org/shop/lamp-4",
+ "@type": "ex:Product",
+ "name": "Desk lamp",
+ "homepage": "http://example.org/lamps",
+ "price": "24.99",
+ "seller": {"@id": "http://example.org/people/kim"}
+}</pre>`,m:1,o:['The homepage value becomes an IRI node.','The price is a literal typed xsd:decimal.','The seller key produces a triple.','The node\'s type is http://example.org/vocab#Product.','Another graph using http://example.org/shop/lamp-4 can add statements about the same node.'],a:[0,1,3,4],e:'seller is not mapped in the context, so it is dropped when the JSON-LD is turned into RDF.'},
+{s:'net',q:'Convert the binary number <code>10110011</code> to decimal.',o:['179','178','181','203'],a:[0],e:'128 + 32 + 16 + 2 + 1 = 179. (Marked not assessed, but it appears in practice papers.)'},
+{s:'net',q:'A non-final fragment\'s data begins at byte 4440 of the original datagram\'s data. What value goes in its Fragment Offset field?',o:['4440','555','4420','554'],a:[1],e:'Offsets are counted in 8-byte units: 4440 ÷ 8 = 555.'},
+{s:'net',q:'Select ALL correct statements about routing protocols.',m:1,o:['In distance-vector routing (RIP) each router sends its table of distances to its neighbours.','In link-state routing (OSPF) each router floods the state of its own links so every router can build the full map.','Link-state routers typically run Dijkstra on the map they build.','Dijkstra works with negative edge weights.','BGP routes between administrative domains and can apply policy.'],a:[0,1,2,4],e:'Dijkstra needs non-negative weights; Bellman–Ford handles negatives and detects negative cycles.'},
+{s:'net',q:'A host\'s table has routes 10.40.0.0/16, 10.40.96.0/19 and 10.40.100.0/24 plus a default. The destination is 10.40.101.9. Which route is used?',o:['The default route, because it always matches','10.40.0.0/16, because it covers the most addresses','10.40.96.0/19, the longest matching prefix','10.40.100.0/24, the most specific route'],a:[2],e:'The /24 covers only 10.40.100.x, so it does not match. Of the routes that do (/16 and /19), the /19 is longest. The most specific route only wins if it matches.'},
+{s:'tcp',q:'Which header fields or flags are present on every segment during the normal data-transfer phase (after the handshake, before any FIN)?',m:1,o:['Source and destination ports','Sequence number','ACK flag set','SYN flag set','FIN flag set'],a:[0,1,2],e:'After the handshake every segment acknowledges something, so ACK is always set. SYN and FIN appear only at setup and teardown.'},
+{s:'tcp',q:'The receiver has acknowledged everything up to ACK = 6001 and advertises a window of 2000 bytes. Which sequence numbers may the sender now send?',o:['6000–8000','6001–8000','6001–8001','4001–6000'],a:[1],e:'From the ACK number up to ACK + window − 1.'},
+{s:'tcp',q:'The client begins teardown with FIN seq = 7000. The server\'s next sequence number is 9500. What does the server\'s own FIN carry?',o:['seq = 9500, ack = 7000','seq = 9500, ack = 7001','seq = 9501, ack = 7001','seq = 7001, ack = 9500'],a:[1],e:'The server uses its current sequence number and acknowledges the client\'s FIN (7000 + 1).'},
+{s:'tcp',q:'Segments with sequence numbers 4000, 5000, 6000 and 7000 (1000 bytes each) are sent and the one at 5000 is lost. After the segment at 7000 arrives, what ACK does the receiver send?',o:['5000','6000','8000','7000'],a:[0],e:'Cumulative ACKs cannot skip a gap: the receiver keeps asking for 5000.'},
+{s:'tcp',q:'Which field does a host use to deliver an arriving UDP datagram to the correct process?',o:['Source IP address only','Destination port','Source port plus destination port','The checksum'],a:[1],e:'The destination port (on the destination IP) identifies the receiving socket. The source port tells the receiver where to reply.'},
+{s:'tcp',q:'Which statement best contrasts TCP segmentation with IP fragmentation?',o:['They are the same operation at different layers.','Segmentation is at layer 4 and bounded by MSS, with lost segments retransmitted; fragmentation is at layer 3 and bounded by MTU, and one lost fragment loses the whole datagram.','Segmentation handles MTU and fragmentation handles MSS.','IP retransmits only the missing fragment.'],a:[1],e:''},
+{s:'web',q:'Which pair of URIs is guaranteed to identify the same resource from the server\'s point of view?',o:['https://ex.org/a and https://ex.org/A','https://ex.org/a and https://ex.org/a#intro','https://ex.org/a?p=1 and https://ex.org/a?p=2','https://ex.org/a and http://ex.org/a'],a:[1],e:'The fragment never reaches the server. Paths are case-sensitive, and query and scheme both matter.'},
+{s:'web',q:'An API client POSTs a new student and the server creates <code>/students/88</code>. What is the most appropriate response?',o:['200 OK','201 Created with Location: /students/88','204 No Content','301 Moved Permanently'],a:[1],e:'201 says something was created and Location says where. (A browser form flow might instead use 303 for Post/Redirect/Get.)'},
+{s:'web',q:'A client sends <code>GET /logo.png</code> with <code>If-None-Match: "v7"</code>, and the resource\'s ETag is still "v7". What should the server reply?',o:['200 OK with the full image','304 Not Modified with no body','412 Precondition Failed','301 Moved Permanently'],a:[1],e:'Conditional GET: unchanged means 304, and the client reuses its cached copy.'},
+{s:'web',q:'What is the Base64 encoding of the bits <code>010011010110000101101110</code>?',o:['TWFu','TWFu=','TWfu','SWFu'],a:[0],e:'010011|010110|000101|101110 = 19, 22, 5, 46 = T, W, F, u. These are the ASCII bytes of "Man".'},
+{s:'web',q:'Why is Base64 used to put binary data in text-only places such as headers or email?',o:['It compresses the data.','It encrypts the data.','It re-encodes any bytes using 64 safe ASCII characters that survive text channels.','It hashes the data against tampering.'],a:[2],e:'It makes data about a third larger and offers no secrecy or integrity.'},
+{s:'arch',q:'An attacker sends a flood of packets with forged source addresses so the victim cannot block them by address and never sees the attacker\'s real IP. This is best described as:',o:['A man-in-the-middle attack','Blind IP spoofing used for denial of service','A replay attack','Phishing'],a:[1],e:'Spoofing forges the source address; "blind" because replies go to the forged address, not the attacker.'},
+{s:'arch',q:'Select ALL properties of a cryptographic hash function used for authentication.',m:1,o:['It produces a fixed-size digest.','It can be reversed with the right key.','A small change to the input changes the output completely.','Finding two inputs with the same digest is infeasible.','It is the same as Base64.'],a:[0,2,3],e:'Hashes are one-way: there is no key and no reversing. That is why servers store password hashes and Digest auth sends a hash.'},
+{s:'arch',q:'In a Caesar-ciphered message the most frequent letter is H. Assuming it stands for E, what shift was used to encrypt?',o:['+3','−3','+13','+7'],a:[0],e:'E moved forward three places to H.'},
+{s:'arch',q:'Select ALL properties of symmetric encryption.',m:1,o:['The same key encrypts and decrypts.','It is fast on large amounts of data.','It removes the key-distribution problem.','Each party has a public and a private key.','AES is an example.'],a:[0,1,4],e:'Sharing the key safely is exactly symmetric crypto\'s problem, which key exchange (or asymmetric crypto) solves.'},
+{s:'arch',q:'Diffie–Hellman with q = 13, g = 2. Alice\'s secret is 3 and Bob\'s is 5. What is the shared key? (Marked not assessed; practice papers still use it.)',o:['6','8','5','11'],a:[1],e:'Alice sends 2³ mod 13 = 8; Bob sends 2⁵ mod 13 = 6. Alice: 6³ = 216 mod 13 = 8. Bob: 8⁵ mod 13 = 8.'},
+{s:'arch',q:'What is the main job of the server\'s certificate in a TLS handshake?',o:['To encrypt the application data','To authenticate the server and give the client its public key','To generate the session key','To compress the payload'],a:[1],e:'The data itself is encrypted with symmetric keys agreed during the handshake.'},
+{s:'arch',q:'In the OAuth 2.0 authorisation-code flow, what does the client app send to the token endpoint to get an access token?',o:['The user\'s password','The short-lived authorisation code from the redirect, plus its client_id and client_secret','The resource server\'s public key','A signed copy of the user\'s profile'],a:[1],e:'The user signs in at the authorisation server; the app only ever sees the code and then the token.'},
+{s:'arch',q:'Select ALL Set-Cookie attributes that improve the security of a session cookie.',m:1,o:['HttpOnly','Secure','SameSite=Strict','Path=/','Domain=.example.com'],a:[0,1,2],e:'HttpOnly blocks script access, Secure keeps it to HTTPS, SameSite stops cross-site sending. Path and Domain only change scope (Domain broadens it).'},
+{s:'arch',q:'A response carries <code>Vary: Accept-Language</code>. What does it tell a cache?',o:['Serve this copy to everyone.','Keep a separate copy for each Accept-Language value.','Never cache this response.','Renegotiate TLS on every request.'],a:[1],e:'Content negotiation (listed as not assessed) picks a representation by request headers; Vary names those headers.'},
+{s:'mark',q:'Which is a descriptive (semantic) HTML element rather than a presentational one?',o:['&lt;article&gt;','&lt;font&gt;','&lt;b&gt;','&lt;center&gt;'],a:[0],e:'article says what the content is; the others only say how it looks.'},
+{s:'mark',q:'Select ALL HTML5 semantic elements that did not exist in HTML 4.',m:1,o:['&lt;article&gt;','&lt;nav&gt;','&lt;table&gt;','&lt;section&gt;','&lt;footer&gt;'],a:[0,1,3,4],e:'table has existed since early HTML.'},
+{s:'mark',q:'A form <code>&lt;form action="/q" method="get"&gt;</code> has one input named search. The user types <i>hello world</i> and submits. What is sent?',o:['GET /q?search=hello world HTTP/1.1','GET /q?search=hello+world HTTP/1.1','GET /q HTTP/1.1 with body search=hello+world','POST /q?search=hello+world HTTP/1.1'],a:[1],e:'GET puts the encoded pair in the query string; the space becomes +.'},
+{s:'mark',q:'Which safely shows a user-supplied string as text, without running it as markup?',o:['el.innerHTML = q','el.textContent = q','el.outerHTML = q','el.insertAdjacentHTML("beforeend", q)'],a:[1],e:'The others parse q as HTML, which allows XSS.'},
+{s:'mark',q:'What does <code>typeof null</code> return in JavaScript?',o:['"null"','"undefined"','"object"','An error'],a:[2],e:'A long-standing quirk of the language.'},
+{s:'mark',q:'A handler added with <code>document.addEventListener("click", fn)</code> (no third argument) runs in which phase?',o:['Capture only','Target only','Bubble','All three'],a:[2],e:'Listeners default to the bubble phase; pass {capture:true} for capture.'},
+{s:'mark',q:'Why does a form submit handler usually call <code>ev.preventDefault()</code> first?',o:['To stop the event bubbling','To cancel the browser\'s default full-page submission so the script can send the data itself','To make the handler synchronous','To stop other listeners on the element'],a:[1],e:'Stopping bubbling is stopPropagation().'},
+{s:'mark',q:'Select ALL array methods that return a new array rather than changing the original.',m:1,o:['map','filter','push','sort','slice'],a:[0,1,4],e:'push and sort modify the array in place.'},
+{s:'mark',q:'Browser JavaScript calls a REST API on another domain. DevTools shows 200 OK, but your code gets an error and no body. The most likely cause is:',o:['No Content-Type header','A non-2xx status','The server did not send Access-Control-Allow-Origin for your origin (CORS)','You forgot to await fetch'],a:[2],e:'The browser blocks cross-origin reads unless the server allows your origin.'},
+{s:'ws',q:'Which JSON Schema keyword forces a property to be present?',o:['properties','required','type: "object"','minLength'],a:[1],e:'properties only describes keys that happen to be there.'},
+{s:'ws',q:'A field <code>middleName</code> must be a string or null. Which combinator expresses this most directly?',o:['allOf: [string, null]','anyOf: [string, null]','not: [number]','properties: [string, null]'],a:[1],e:'No value can be both a string and null, so allOf is impossible. (oneOf would also work here since the types cannot overlap, but anyOf is the usual choice.)'},
+{s:'ws',q:'How many integer values does <code>{ "type": "integer", "minimum": 18, "maximum": 65 }</code> accept?',o:['47','48','49','65'],a:[1],e:'Both bounds are inclusive: 65 − 18 + 1 = 48.'},
+{s:'ws',q:'In SOAP-based web services, what is the role of the service registry?',o:['It runs operations for the provider.','It stores user credentials.','It holds machine-readable service descriptions so requesters can discover them.','It enforces caching.'],a:[2],e:'Providers publish to it, requesters find services in it, then bind directly to the provider.'},
+{s:'ws',q:'Which WSDL element declares the protocol and message format (e.g. SOAP over HTTP)?',o:['types','message','portType','binding'],a:[3],e:'portType lists the operations; binding says how they travel.'},
+{s:'ws',q:'Which SPARQL keyword lets a pattern fail to match without dropping the row, leaving its variables unbound?',o:['FILTER','OPTIONAL','UNION','BIND'],a:[1],e:'FILTER removes rows; UNION combines alternatives; BIND assigns a value.'},
+{s:'ws',q:'Given <code>:a foaf:knows :b . :a foaf:knows :c . :a foaf:knows :d . :b foaf:knows :a .</code>, how many rows does <code>SELECT ?f WHERE { :a foaf:knows ?f }</code> return?',o:['2','3','4','1'],a:[1],e:':b, :c and :d. The last triple has :b as subject.'},
+{s:'ws',q:'Given <code>ex:Kitten rdfs:subClassOf ex:Cat . ex:Cat rdfs:subClassOf ex:Animal . ex:tom rdf:type ex:Kitten .</code>, which triple can a reasoner derive?',o:['ex:tom rdf:type ex:Animal','ex:tom rdfs:subClassOf ex:Animal','ex:Kitten rdf:type ex:Cat','Nothing, the rules do not chain'],a:[0],e:'subClassOf is transitive and instances inherit every superclass. Individuals are typed, not subclassed.'},
+{s:'ws',q:'Select ALL widely used semantic web vocabularies.',m:1,o:['FOAF','Dublin Core','schema.org','RoSchema'],a:[0,1,2],e:'RoSchema is made up.'},
+{s:'ws',q:'Which predicate states that two IRIs refer to the same individual?',o:['owl:equivalentClass','owl:sameAs','owl:equivalentProperty','rdfs:subClassOf'],a:[1],e:'equivalentClass and equivalentProperty are for classes and properties.'},
+{s:'ws',q:'Following the "Cool URIs" pattern, what does a server return when someone dereferences the IRI of an abstract thing (a person, a concept)?',o:['200 OK with the thing itself','301 Moved Permanently','303 See Other pointing to a document about it','404 Not Found'],a:[2],e:'You cannot send a person over HTTP, so the server points to a description. Hash IRIs avoid the extra request.'},
+{s:'ws',q:'A council publishes an XLSX spreadsheet under a custom restrictive licence. How many stars does it get on the 5-star open data scale?',o:['0','1','2','3'],a:[0],e:'The first star requires an open licence; without one it earns none, whatever the format.'},
+{s:'ws',q:'A council publishes a CSV file under CC-BY 4.0. How many stars?',o:['1','2','3','4'],a:[2],e:'Open licence, machine-readable, non-proprietary: three stars. RDF/URIs and links would add the fourth and fifth.'},
+{s:'ws',q:'What does a dataset need for its fifth star?',o:['An open licence','A non-proprietary format','URIs and RDF to identify things','Links to other people\'s data for context'],a:[3],e:'Each star builds on the ones before.'},
+{s:'ws',q:'A volunteer looks up <code>https://wildlife.example/species/otter#record</code>. Select ALL supported conclusions.',m:1,o:['The server received #record in the request target.','The returned document can still describe the #record node.','A successful HTTPS response proves the data is openly licensed.','A plain string value starting with https:// becomes a graph link automatically.'],a:[1],e:'The browser requests /species/otter and keeps the fragment. Licensing and IRI coercion need explicit evidence.'},
+// ===== YOUR WEEKLY QUIZZES =====
+{s:'past',q:'Week 1. A 32-bit address consists of 4 bytes b1.b2.b3.b4. Consider IP address A: <code>155.220.174.225/22</code>. What is the value of byte b1 in the subnet mask for A?',o:['155','255','252','0'],a:[1],e:'/22 = 255.255.252.0. The first 8 bits are all ones.'},
+{s:'past',q:'What is the value of byte b2 in the subnet mask for A (<code>155.220.174.225/22</code>)?',o:['220','255','252','0'],a:[1],e:'Bits 9–16 are all ones: 255.'},
+{s:'past',q:'What is the value of byte b3 in the subnet mask for A?',o:['174','255','252','0'],a:[2],e:'Bits 17–22 are ones and 23–24 zeros: 11111100 = 252.'},
+{s:'past',q:'What is the value of byte b4 in the subnet mask for A?',o:['225','255','252','0'],a:[3],e:'All host bits: 0.'},
+{s:'past',q:'What is the number of usable devices in the network of A?',o:['1024','1022','1020','510'],a:[1],e:'2^(32−22) − 2 = 1022.'},
+{s:'past',q:'How would you describe the IP address <code>127.0.0.6</code>?',o:['private','loopback device','broadcast'],a:[1],e:'127.0.0.0/8 is loopback.'},
+{s:'past',q:'What is the minimum size of an IP packet header (in bytes)?',o:['8','20','40','60'],a:[1],e:'20 bytes without options.'},
+{s:'past',q:'Select the correct statement:',o:['Transport layer messages are encapsulated in IP messages.','Web layer messages are encapsulated in IP messages.','Physical layer messages are encapsulated in IP messages.'],a:[0],e:'Web messages go into TCP segments, which go into IP datagrams, which go into physical-layer frames.'},
+{s:'past',q:'TTL is a field in an IP packet header. Select the correct statement:',o:['TTL: Time to Live: is not a time duration, but a mechanism to limit the lifespan of an IP packet, in particular to avoid its forwarding in loops','TTL: Transport Threshold Layer: maximum size of a transport message','TTL: Time to Live: is a time duration, during which a sender waits for a receipt acknowledgement for a packet before attempting to resend the packet'],a:[0],e:'TTL is a hop count decremented by each router. The wait-then-resend idea is TCP\'s retransmission timer.'},
+{s:'past',q:'An average round trip reported by the ping utility is 22.868 ms. What is the likely nature of the communication?',o:['localhost','national','local area network','inter-continental'],a:[1],e:'Tens of milliseconds means a path across a country. A LAN is about 1 ms.'},
+{s:'past',q:'An average round trip reported by the ping utility is 211.543 ms. What is the likely nature of the communication?',o:['local area network','localhost','inter-continental','national'],a:[2],e:'Over 100 ms means crossing oceans.'},
+{s:'past',q:'An average round trip reported by the ping utility is 0.098 ms. What is the likely nature of the communication?',o:['inter-continental','localhost','local area network','national'],a:[1],e:'A fraction of a millisecond never leaves the machine.'},
+{s:'past',q:'An IP datagram is 1208 bytes long, whereas the MTU is 524. How many fragments are required to deliver the datagram?',o:['2','1','3','4'],a:[2],e:'Data = 1208 − 20 = 1188. Each fragment carries 524 − 20 = 504 (a multiple of 8). 1188 ÷ 504 = 2.36 → 3.'},
+{s:'past',q:`A routing table contains:<div class="scroll"><table><tr><th>Destination</th><th>Gateway</th><th>Genmask</th><th>Flags</th><th>Iface</th></tr><tr><td>10.184.0.0</td><td>10.90.0.13</td><td>255.255.0.0</td><td>UG</td><td>ifc37</td></tr><tr><td>10.187.0.0</td><td>10.90.0.20</td><td>255.255.0.0</td><td>UG</td><td>ifc89</td></tr></table></div>Which interface should a datagram for <code>10.187.15.20</code> be routed through?`,o:['ifc37','ifc89','None of the above'],a:[1],e:'10.187.15.20 AND 255.255.0.0 = 10.187.0.0, the second row.'},
+{s:'past',q:'Week 2. What is the protocol associated with TCP port number 29999? (See the IANA service-names and port-numbers registry.)',o:['alesquery: ALES Query','bnet: BNet','assyst-dr: Assyst Data Repository Service','bingbang: data exchange protocol for IEC61850 in wind power plants'],a:[3],e:'The point is that IANA keeps the registry of port assignments.'},
+{s:'past',q:'What is the minimum size of a TCP packet header (in bytes)?',o:['8','20','32','60'],a:[1],e:'20 bytes; UDP\'s header is 8.'},
+{s:'past',q:'What is the size of a port field in a TCP packet header (in bits)?',o:['8','16','32','64'],a:[1],e:'16 bits, so ports range 0–65535. 32 bits is the sequence number.'},
+{s:'past',q:'Which description best suits the Transmission Control Protocol?',o:['circuit-switched','connection-oriented','packet-switched'],a:[1],e:'TCP sets up a connection; IP underneath is packet-switched.'},
+{s:'past',q:'Consider the three-way handshake of the TCP protocol. In normal operations, what is the successor to message FIN [p] (sent from service to client)?',o:['ACK [n+1] (client to service)','SYN [n], ACK [m+1] (service to client)','ACK [p+1] (client to service)'],a:[2],e:'A FIN uses one sequence number, so it is acknowledged with p+1.'},
+{s:'past',q:'In a TCP session, a sender sends a segment of 292 bytes, with bytes indexed 15680–15971. Assuming that this segment and all preceding segments have been successfully received, what is the acknowledgement index returned by the receiver?',o:['15971','15972','15680','15973'],a:[1],e:'Next byte expected: 15971 + 1.'},
+{s:'past',q:'Let us imagine the situation in which a TCP segment to be sent has a size greater than MSS. Select the correct statement:',o:['The TCP segment is segmented into smaller segments that are all routed through the same route and reassembled at destination','The TCP segment is segmented into smaller segments that are independently routed and reassembled at destination','The TCP segment is fragmented in fragments that are independently routed and reassembled at destination'],a:[1],e:'TCP segments (not IP fragments), and a connection does not fix the route.'},
+{s:'past',q:'Select the correct statement:',o:['The maximum segment size is the same for each direction of a session between a client and a server','The maximum segment size can be negotiated at any point in time by the sender and receiver','The maximum segment size is declared during the three way handshake by each of the client and server'],a:[2],e:'MSS travels as an option in each side\'s SYN, and can differ by direction.'},
+{s:'past',q:'A sender has sent a segment containing 220 data bytes, with bytes indexed 15205–15424. The sender has subsequently received ACK=15425, WIN=0. How would the receiver notify the sender that 1 KB has been freed in its input buffer?',o:['ACK=15425, WIN=−1','ACK=15425, WIN=0','ACK=15425, WIN=1024'],a:[2],e:'Same ACK, new window size.'},
+{s:'past',q:'Weeks 3–4. Consider the URI <code>https://docs.google.com/document/d/1bZNkPCCQ/edit?usp=sharing</code>. What is the part <code>/document/d/1bZNkPCCQ/edit</code>?',o:['query string','authority','path information','fragment'],a:[2],e:'Everything after the authority and before ? is the path.'},
+{s:'past',q:'In the same URI, what is the part <code>usp=sharing</code>?',o:['fragment','hostname','path information','query string'],a:[3],e:'It follows the ?.'},
+{s:'past',q:'In the same URI, what is the part <code>https</code>?',o:['hostname','scheme','query string','fragment'],a:[1],e:'The part before the first colon.'},
+{s:'past',q:'Using the Base64 alphabet, what is the Base64 encoding of the binary <code>100010011100110100100111</code>?',o:['ic0n','ic0n=','iC0n','hc0n'],a:[0],e:'100010|011100|110100|100111 = 34, 28, 52, 39 = i, c, 0, n. 24 bits need no padding.'},
+{s:'past',q:'What is the binary representation of the Base64 encoded string <code>Zm9v</code>?',o:['011001100110111101101111','011001100110111101101110','011010100110111101101111','011001100110111001101111'],a:[0],e:'Z=25 011001, m=38 100110, 9=61 111101, v=47 101111. Joined: the bytes of "foo".'},
+{s:'past',q:'If a raw binary input has a length of exactly 5 bytes (40 bits) before Base64 encoding, how many padding characters (=) will be appended?',o:['0','1','2','3'],a:[1],e:'5 = 3 + 2. A final 2-byte group gives three characters and one =.'},
+{s:'past',q:'If a Base64 encoded string has a length of 100 characters (excluding whitespace), what was the size of the original data in bytes, assuming standard valid padding?',o:['100','133','75','73'],a:[2],e:'100 ÷ 4 = 25 groups × 3 = 75 bytes if the string has no =. Strictly, one = means 74 and == means 73, so the question only has one answer if no padding is assumed.'},
+{s:'past',q:`An inventory system exposes items at <code>https://inventory.example.com/items/125</code>. In this request, which part identifies the specific resource being requested?<pre>GET /items/125 HTTP/1.1
+Host: inventory.example.com
+Accept: application/json</pre>`,o:['GET','/items/125','application/json','inventory.example.com'],a:[1],e:'The request target names the resource; the Host says which server.'},
+{s:'past',q:'A store manager opens the dashboard to see the current quantity of item 125. The operation must not change the stock stored on the server. Which request should the client send?',o:['GET /items/125 HTTP/1.1','POST /items/125 HTTP/1.1','PUT /items/125 HTTP/1.1','DELETE /items/125 HTTP/1.1'],a:[0],e:'GET is safe (read-only).'},
+{s:'past',q:'The record for item 125 is incorrect. The client has a complete replacement representation with the corrected quantity, name and price. Which request replaces the existing resource?',o:['GET /items/125 HTTP/1.1','POST /items/125 HTTP/1.1','PUT /items/125 HTTP/1.1','DELETE /items/125 HTTP/1.1'],a:[2],e:'PUT replaces the whole resource with the representation sent.'},
+{s:'past',q:`The developer receives:<pre>HTTP/1.1 200 OK
+Content-Type: application/json
+Content-Length: 29
+
+{"id":125,"quantity":40}</pre>Which part tells the client that the representation is JSON?`,o:['200 OK','Content-Length: 29','Content-Type: application/json','{"id":125,"quantity":40}'],a:[2],e:'Content-Type names the media type.'},
+{s:'past',q:'After receiving that response, which part contains the current stock quantity of item 125?',o:['HTTP/1.1 200 OK','Content-Type: application/json','Content-Length: 29','{"id":125,"quantity":40}'],a:[3],e:'The data is in the body.'},
+{s:'past',q:'The manager updates item 125 and the server responds <code>HTTP/1.1 204 No Content</code>. Which interpretation is correct?',o:['The update failed because the server returned no body.','The client must redirect the request to another URL.','The update succeeded, and the server did not return a response body.','The server is still processing the request.'],a:[2],e:'2xx means success; 204 means there is deliberately no body.'},
+{s:'past',q:'The dashboard requests an item that was removed. The server responds <code>404 Not Found</code> with body <code>{"error":"Item not found"}</code>. Which interpretation is most appropriate?',o:['The server retrieved the item, but its quantity is zero.','The server encountered an internal failure while processing a valid request.','The requested resource was not found, and the client should handle this as a 4xx response.','The item has permanently moved to a new URL.'],a:[2],e:'4xx is a client-side problem; moved permanently would be 301.'},
+{s:'past',q:'The database becomes unavailable. The client sends a valid request and the server responds <code>503 Service Unavailable</code>. Which interpretation is correct?',o:['The client sent a malformed HTTP request.','The requested resource does not exist.','The server is redirecting the client to another service.','The server is temporarily unable to fulfil the request.'],a:[3],e:'503 is a temporary server-side condition.'},
+{s:'past',q:'What is the intermediary that sits in front of web servers and forwards client (e.g. web browser) requests to those web servers, typically aiming to increase security, performance and/or reliability?',o:['Proxy','Cache','Gateway'],a:[2],e:'In the course\'s terms the gateway is the reverse proxy, placed in front of the servers by their owner. A (forward) proxy works for clients.'},
+{s:'past',q:'Indicate if the statement is correct: caches can be deployed with any component of the web architecture: client, server, proxy or reverse-proxy.',o:['no','yes'],a:[1],e:'Any component can keep a cache.'},
+{s:'past',q:'Indicate if the statement is correct: caches are uniquely a client-side mechanism integrated with browsers.',o:['yes','no'],a:[1],e:'Proxies, gateways and servers cache too.'},
+{s:'past',q:'In an idealistic REST view of the web, which HTTP method should be used to create a resource?',o:['PUT','GET','DELETE','POST'],a:[3],e:'POST to a collection creates a new member.'},
+{s:'past',q:'In an idealistic REST view of the web, which HTTP method should be used to modify a resource?',o:['POST','PUT','GET','DELETE'],a:[1],e:'PUT replaces the state of the resource.'},
+{s:'past',q:'According to HTTP, which method(s) should be used to modify or create a resource?',o:['PUT only','POST only','PUT or POST'],a:[2],e:'HTTP allows both: PUT creates or replaces at a known URI; POST submits data for processing.'},
+{s:'past',q:'Referring to safe and idempotent: PUT and GET are idempotent.',o:['yes','no'],a:[0],e:'Repeating either has the same effect.'},
+{s:'past',q:'GET is safe but POST and PUT are not safe.',o:['no','yes'],a:[1],e:'Only read-only methods are safe.'},
+{s:'past',q:'POST is idempotent.',o:['yes','no'],a:[1],e:'Two POSTs can create two orders.'},
+{s:'past',q:'Referring to HATEOAS: HATEOAS is an element of the REST architectural style, where client and server exchange state information and explicit navigational links.',o:['no','yes'],a:[1],e:'Representations carry state plus links to next actions.'},
+{s:'past',q:'HATEOAS is a standard specification for constructing a hypertext system.',o:['yes','no'],a:[1],e:'It is a constraint of the REST style, not a spec.'},
+{s:'past',q:'HATEOAS is an HTTP header to pass links to other resources.',o:['yes','no'],a:[1],e:'The Link header can carry links, but HATEOAS is the principle, not a header.'},
+{s:'past',q:'True or false: HTTP is a stateless protocol.',o:['yes','no'],a:[0],e:'Each request stands alone.'},
+{s:'past',q:'True or false: a web session lasts as long as the TCP session in which it was initiated.',o:['no','yes'],a:[0],e:'A web session spans many requests and connections, carried by cookies or tokens.'},
+{s:'past',q:'True or false: cookies are a mechanism by which clients and servers can manage stateful information in a web application.',o:['yes','no'],a:[0],e:'They add state on top of stateless HTTP.'},
+{s:'past',q:'Which standardisation body is responsible for standardising HTTP?',o:['IETF: Internet Engineering Task Force','IANA: Internet Assigned Numbers Authority','W3C: World Wide Web Consortium'],a:[0],e:'HTTP is defined in IETF RFCs. IANA keeps registries; W3C handles HTML-side standards.'},
+{s:'past',q:'Week 5. An HTTP request contains <code>Authorization: Basic dXNyMjUwNDg6c3dQaWUzIWE0cjJAVWQxc3VxbkFv</code>. What is the password?',o:['usr25048','swPie3!a4r2@Ud1suqnAo','dXNyMjUwNDg','usr25048:swPie3!a4r2@Ud1suqnAo'],a:[1],e:'It decodes to usr25048:swPie3!a4r2@Ud1suqnAo; the password follows the colon.'},
+{s:'past',q:'In the same header, what is the username?',o:['usr25048','swPie3','usr','Basic'],a:[0],e:'The part before the colon.'},
+{s:'past',q:'A request has no Authorization header, but the server expects one. What is the expected status code of the response?',o:['200 OK','401 Unauthorized','303 See Other'],a:[1],e:'401 plus a WWW-Authenticate challenge.'},
+{s:'past',q:'Select the correct statement:',o:['Basic authentication should not be used (without enhancements such as HTTPS) to protect sensitive information','Basic authentication is safe to use because the credentials are encoded in base 64','Basic authentication should be used because it is easy to deploy'],a:[0],e:'Base64 is encoding, not encryption.'},
+{s:'past',q:'Select the correct statement.',o:['TLS always authenticates both client and server','TLS always authenticates the client, and optionally the server','TLS always authenticates the server, and optionally the client'],a:[2],e:'Client certificates are optional.'},
+{s:'past',q:'Which port does the secure version of HTTP run on?',o:['80','433','443','8080'],a:[2],e:'HTTPS uses 443.'},
+{s:'past',q:'Is confidentiality of the participants of an HTTPS interaction fully preserved?',o:['No, since TLS messages are encapsulated in IP datagrams, with clear headers, including sender and receiver addresses','Yes, because the TLS messages are encrypted once the session is established'],a:[0],e:'Who talks to whom is visible from the IP headers.'},
+{s:'past',q:'Week 7. Select the correct sentence(s) about markup languages.',m:1,o:['In XML, a comment may appear anywhere in the document after the XML declaration and it is not ignored in parsing.','None of the options.','An element with no content can be abbreviated to a single tag of the form &lt;NAME/&gt;.','An XML Schema document is often referred to as an XSD and given the extension .xsd. XML schema documents are, themselves, written in XML.','An XML document can be seen as a specific kind of HTML document.'],a:[2,3],e:'Comments are ignored by parsers, and XML is not a kind of HTML.'},
+{s:'past',q:'Six possible XML tags: 1. <code>&lt;Quiz&gt;</code> 2. <code>&lt;Answer3&gt;</code> 3. <code>&lt;5Questions&gt;</code> 4. <code>&lt;true.false&gt;</code> 5. <code>&lt;&gt;</code> 6. <code>&lt;true false&gt;</code>. Which are valid XML tags?',o:['1, 2, 3, 5','1, 2, 4, 5','1, 2, 4','1, 2, 3, 4, 6'],a:[2],e:'Names cannot start with a digit (3), cannot be empty (5) and cannot contain spaces (6). Dots are allowed (4).'},
+{s:'past',q:'This data is sent when an HTML form is submitted: <code>postcode=a+b&amp;city=c</code>. Which are valid HTML snippets of input text boxes that would produce it?',m:1,o:['None of the options.','<code>&lt;submit form name="postcode" type="text"/&gt; &lt;submit form name="city" type="text"/&gt;</code>','<code>&lt;input name="postcode" type="text"/&gt;&lt;input value="a+b" type="text"/&gt; &lt;input name="city" type="text"/&gt;&lt;input value="c" type="text"/&gt;</code>','<code>&lt;submit form entity name="postcode" type="text" name2="city" type="text"/&gt;</code>','<code>&lt;input name="postcode" type="text"/&gt;&lt;input name="city" type="text"/&gt;</code>'],a:[4],e:'The name attributes become the keys; the typed values a b and c become the values. There is no submit element, and inputs without a name are not sent.'},
+{s:'past',q:'Data sent: <code>name=a+b&amp;title=c</code>. Is this a result of <code>&lt;input name="name" type="text"/&gt;&lt;input name="title" type="text"/&gt;</code>?',o:['True','False'],a:[0],e:'The user typed "a b" and "c".'},
+{s:'past',q:`Is the below document based on the HTML standard?<pre>&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Hello&lt;/title&gt;
+&lt;/head&gt;
+&lt;body bgcolor="#000000" text="green"&gt;
+Hello World
+&lt;/body&gt;
+&lt;/html&gt;</pre>`,o:['True','False'],a:[0],e:'It is a valid HTML (4) document. Caveat: bgcolor and text are presentational attributes that HTML5 makes obsolete in favour of CSS.'},
+{s:'past',q:'Select ALL the elements that can be used to define a table and its "sub" parts.',m:1,o:['&lt;ol&gt;','&lt;tr&gt;','none of the options.','&lt;table&gt;','&lt;tc&gt;','&lt;th&gt;'],a:[1,3,5],e:'table, tr, th (and td). There is no tc; ol is a list.'},
+{s:'past',q:'The &lt;head&gt; element of an HTML file is where you insert the content/text of a page.',o:['False','True'],a:[0],e:'Content goes in body.'},
+{s:'past',q:'HTML forms can only have &lt;input&gt; elements.',o:['False','True'],a:[0],e:'Also textarea, select, button, label, fieldset.'},
+{s:'past',q:'Form data is only encoded when a POST method is used.',o:['False','True'],a:[0],e:'GET encodes it into the URL query string.'},
+{s:'past',q:'CSS describes how HTML elements are to be presented.',o:['False','True'],a:[1],e:''},
+{s:'past',q:'Week 8. Only XML, JSON and HTML can be used as a data format in AJAX.',o:['True','False'],a:[1],e:'Any format works, including plain text.'},
+{s:'past',q:'When a user accesses a web page with JavaScript, where is the code executed?',o:['On the server.','On the user\'s browser.','On the cloud.','None of the options.'],a:[1],e:'Client-side JavaScript runs in the browser.'},
+{s:'past',q:'AJAX is a programming language.',o:['True','False'],a:[1],e:'It is a group of technologies.'},
+{s:'past',q:'Select all the TRUE statements about JSON.',m:1,o:['JSON is more verbose than XML.','None of the options.','JSON is a binary format.','Arrays are datatypes of both JSON and JavaScript objects.','JSON is language-independent.'],a:[3,4],e:'JSON is text and less verbose than XML.'},
+{s:'past',q:'The state of a request can be obtained with the <i>readyState</i> property.',o:['True','False'],a:[0],e:'0 unsent to 4 done.'},
+{s:'past',q:'Select all TRUE statements about JavaScript.',m:1,o:['JavaScript can be used on the server side of an application.','None of the options.','JavaScript is a strongly typed language.','JavaScript is a compiled language.','JavaScript is an interpreted language.'],a:[0,4],e:'It is dynamically typed and, per the slides, interpreted (with JIT in modern browsers).'},
+{s:'past',q:'The <i>status</i> property returns changes in the state of a request.',o:['True','False'],a:[1],e:'status is the HTTP code; readyState tracks the state.'},
+{s:'past',q:'AJAX main objective is to control synchronous requests.',o:['True','False'],a:[1],e:'The point is asynchronous requests.'},
+{s:'past',q:'Complete the table of JSON objects. Key <code>"birthday"</code>, value <code>"2020-09-03"</code>, datatype?',o:['date','string'],a:[1],e:'JSON has no date type; it is a string.'},
+{s:'past',q:'Key ___, value <code>200</code>, datatype number. Which key?',o:['price','"price"'],a:[1],e:'JSON keys are always double-quoted strings.'},
+{s:'past',q:'Key <code>"name"</code>, value ___, datatype string.',o:['Daniel','"Daniel"'],a:[1],e:'Strings need double quotes.'},
+{s:'past',q:'Key <code>"isEmployee"</code>, value ___, datatype boolean.',o:['false','"false"'],a:[0],e:'Booleans are unquoted.'},
+{s:'past',q:'The XMLHttpRequest object allows clients to asynchronously exchange data with servers.',o:['True','False'],a:[0],e:''},
+{s:'past',q:'In which HTML element does the JavaScript code go?',o:['&lt;javascript&gt;','&lt;code&gt;','None of the options','&lt;scripts&gt;','&lt;typescript&gt;','&lt;script&gt;'],a:[5],e:''},
+{s:'past',q:'Select ALL correct statements about JSON.',m:1,o:['None of the options.','The key of a JSON value is always a string.','JSON objects are always represented by triples.','JSON is generally easier to parse than XML.','Date is a valid data type in JSON.'],a:[1,3],e:'Triples belong to RDF; JSON has no date type.'},
+{s:'past',pre:`<p>Week 9. Two JSON representations of a person:</p><pre>A) { "name": "John Doe", "birthday": "February 22, 1998",
+     "address": "Miami, Florida, United States" }
+
+B) { "first_name": "John", "last_name": "Doe", "birthday": "1998-02-22",
+     "address": { "street_address": "3200 Memorial Highway",
+                  "city": "Miami", "state": "Florida",
+                  "country": "United States" } }</pre><p>And six schema fragments (all "type": "object" with these properties):</p><pre>1) first_name string, last_name string, birthday string format date,
+   address OBJECT {street_address, city, state, country: string}
+2) as 1 but birthday "type": "number"
+3) as 1 but address "type": "array"
+4) name string, birthday string format date,
+   address OBJECT {city, state, country: string}
+5) name string, birthday string, address string
+6) name string, birthday string,
+   address { "type": "city", "type": "state", "type": "country", }</pre>`,q:'The representation (A) will pass the following validations:',m:1,o:['1','2','3','4','5','6','None of the options.'],a:[4],e:'A\'s address is a string, so every schema that types address as object or array (1–4) fails. Schema 5 matches. Schema 6 is not even valid JSON (duplicate keys, trailing comma, made-up types).'},
+{s:'past',q:'With the same schemas, the representation (B) will pass the following validations:',m:1,o:['1','2','3','4','5','6','None of the options.'],a:[0,3],e:'1 matches exactly. 4 has no first_name/last_name properties, but unlisted properties are allowed, and its address object rules are met (extra street_address allowed). 2 wants a number birthday, 3 an array address, 5 a string address.'},
+{s:'past',q:'JSON Schema defines the following basic types:',m:1,o:['Null','Array','None of the options.','Object','Boolean','Float','String','Char'],a:[0,1,3,4,6],e:'Also number and integer. No float or char.'},
+{s:'past',q:'Select all the options that a JSON schema can NOT check for:',m:1,o:['Incorrect data structure.','None of the options.','Correct data types.','Errors in the meaning of data.','Missing required data.'],a:[3],e:'Meaning is outside a schema\'s reach.'},
+{s:'past',q:'When a user is not authorized to call a web service, which status code is returned?',m:1,o:['204','None of the options.','404','401','200'],a:[3],e:'401 Unauthorized. (403 would also be reasonable for an authenticated user without permission, but it is not offered.)'},
+{s:'past',q:'What "feature" allows a service provider and a service client to be coded in different programming languages?',o:['Language transparency.','None of the options.','Interoperability.','Usability.','Deployability.'],a:[0],e:'The slides\' name for it: they communicate through a common format like XML or JSON.'},
+{s:'past',q:'What is NOT part of a SOAP message?',m:1,o:['SOAP Envelope','SOAP Footer','None of the options.','SOAP Header','SOAP Body'],a:[1],e:'Envelope, Header, Body (and Fault).'},
+{s:'past',pre:`<p>Consider the following arrays:</p><pre>1) [1600, "Pennsylvania", "Avenue", "NW"]
+2) [24, "Sussex", "Drive"]
+3) ["Palais de l'Élysée"]
+4) [10, "Downing", "Street"]
+5) [1600, "Pennsylvania", "Avenue", "NW", "Washington"]
+6) [1600, "Pennsylvania", "Avenue"]
+7) [1600, "Pennsylvania", "Avenue", "NW", 20500]</pre>`,q:`Which arrays will pass this definition?<pre>{ "type": "array",
+  "items": [
+    { "type": "number" },
+    { "type": "string" },
+    { "type": "string", "enum": ["Street", "Avenue", "Boulevard"] },
+    { "type": "string", "enum": ["NW", "NE", "SW", "SE"] }
+  ] }</pre>`,m:1,o:['1','2','3','4','5','None of the options.'],a:[0,3,4],e:'Positional (tuple) validation. 2 fails ("Drive" not in the enum), 3 fails (first item not a number). Extra items are allowed, so 5 passes.'},
+{s:'past',q:'Same arrays and items, now with <code>"additionalItems": false</code>. Which pass?',m:1,o:['1','5','6','7','None of the options.'],a:[0,2],e:'Shorter arrays pass (6), but any fifth item fails (5, 7).'},
+{s:'past',q:'Same arrays and items, now with <code>"additionalItems": { "type": "string" }</code>. Which pass?',m:1,o:['1','5','6','7','None of the options.'],a:[0,1,2],e:'"Washington" is a string so 5 passes; 20500 is a number so 7 fails.'},
+{s:'past',pre:`<p>Weeks 10–11. Given this ontology:</p><pre>@prefix : &lt;http://example.org/publication#&gt; .
+:Article a owl:Class ; rdfs:subClassOf :Publication .
+:Book a owl:Class ; rdfs:subClassOf :Publication .
+:Chapter a owl:Class ; rdfs:subClassOf :Publication .
+:Conference a owl:Class ; rdfs:subClassOf :Event .
+:Event a owl:Class .
+:Journal a owl:Class ; rdfs:subClassOf :Publication .
+:Meeting a owl:Class ; rdfs:subClassOf :Event .
+:Presentation a owl:Class ; rdfs:subClassOf :Event .
+:Publication a owl:Class .
+:Workshop a owl:Class ; rdfs:subClassOf :Event .</pre>`,q:'There are no individuals defined in the ontology.',o:['True','False'],a:[0],e:'Only classes are declared.'},
+{s:'past',q:'How many classes have subclasses?',o:['4','None of the options.','10','8','2'],a:[4],e:'Publication and Event.'},
+{s:'past',pre:`<p>The ontology now contains these properties:</p><pre>:hasArticle a owl:ObjectProperty ; rdfs:domain :Journal ; rdfs:range :Article .
+:hasChapter a owl:ObjectProperty ; rdfs:domain :Book ; rdfs:range :Chapter .
+:hasProceedings a owl:ObjectProperty ; rdfs:domain :Conference ;
+                rdfs:range :Book , :Journal .
+:hasEndDate a owl:DatatypeProperty ; rdfs:domain :Event .
+:hasEndTime a owl:DatatypeProperty ; rdfs:domain :Event .
+:hasStartDate a owl:DatatypeProperty ; rdfs:domain :Event .
+:hasStartTime a owl:DatatypeProperty ; rdfs:domain :Event .
+:hasVolume a owl:DatatypeProperty ; rdfs:domain :Journal ; rdfs:range xsd:int .</pre>`,q:'All individuals of Event can have proceedings.',o:['True','False'],a:[1],e:'hasProceedings has domain Conference, only one kind of Event.'},
+{s:'past',q:'The proceedings of a conference can be individuals of which class(es)?',m:1,o:['Article','Book','None of the options.','Event','Chapter'],a:[1],e:'The range is Book and Journal; only Book is offered.'},
+{s:'past',pre:`<p>The ontology is updated with individuals:</p><pre>:ISWC_2020 a owl:NamedIndividual , :Conference ;
+    :hasEndDate "2020-11-06" ; :hasStartDate "2020-11-01" .
+:ISWC_2021 a owl:NamedIndividual , :Conference .
+:Semantic_Web_for_the_Working_Ontologist a owl:NamedIndividual , :Book .</pre>`,q:'There is only one individual with properties.',o:['True','False'],a:[0],e:'Only ISWC_2020 has property values.'},
+{s:'past',q:'<code>SELECT ?x WHERE { ?x rdf:type owl:Thing . }</code> would return <code>pub:ISWC_2020</code> and <code>pub:ISWC_2021</code>.',o:['True','False'],a:[1],e:'Without a reasoner nothing is stated to be owl:Thing, so nothing returns. With a reasoner every individual is an owl:Thing, so the book appears too.'},
+{s:'past',q:'Executing <code>SELECT ?x WHERE { ?x rdf:type pub:Event ; pub:hasEndDate ?y . }</code> returns the end date of the conferences.',o:['True','False'],a:[1],e:'It selects ?x, the conference itself, not ?y, the date.'},
+{s:'past',q:`For this HTML, what is the number of embedded RDF statements?<pre>&lt;div resource="http://comicmeta.org/cbo/Comic"&gt;
+  &lt;h1 property="http://comicmeta.org/cbo/imprintName"&gt;The Amazing Spiderman&lt;/h1&gt;
+  &lt;p property="http://comicmeta.org/cbo/artist"&gt;Stan Lee&lt;/p&gt;
+&lt;/div&gt;</pre>`,m:1,o:['None of the options','3','5','2','4'],a:[3],e:'One statement per property attribute.'},
+{s:'past',q:`Four triples: <code>ex:Tom foaf:knows ex:Jerry</code> · <code>ex:Jerry foaf:interest "cheese"</code> · <code>ex:Tom foaf:interest "traps"</code> · <code>ex:Jerry rdfs:subClassOf dbo:animal</code>. What does <code>SELECT ?x { ?x foaf:interest ?interest }</code> return?`,m:1,o:['Tom, Jerry, cheese, traps','traps, cheese','Tom, Jerry','ex:Tom, ex:Jerry','None of the options.'],a:[3],e:'?x is bound to the subjects, which are IRIs.'},
+{s:'past',q:'The triple <code>cbo:artist owl:equivalentClass foaf:Person</code> states that "one thing that a person can be is an artist".',o:['True','False'],a:[1],e:'Equivalence means all persons are artists and vice versa.'},
+{s:'past',q:'Select all that are principles of linked data:',m:1,o:['Use URI/IRIs as names for things.','Data should be available in CSV format.','Include links to other things using URI/IRIs.','Data repurposing.','None of the options.'],a:[0,2],e:'Repurposing is an advantage, not a principle.'},
+{s:'past',q:'A five star linked open data can be distributed in a proprietary format.',o:['True','False'],a:[1],e:'Star three requires a non-proprietary format.'},
+{s:'past',q:'There is only one possible linked data lifecycle.',o:['True','False'],a:[1],e:'Many have been proposed.'},
+{s:'past',pre:`<p>Given this JSON-LD document:</p><pre>{ "@context": {
+    "gr": "http://purl.org/goodrelations/v1#",
+    "pto": "http://www.productontology.org/id/",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "teslaApi": "https://www.tesla.com/en_GB/api",
+    "foaf:page": { "@type": "@id" },
+    "gr:acceptedPaymentMethods": { "@type": "@id" },
+    "gr:hasBusinessFunction": { "@type": "@id" },
+    "gr:hasCurrencyValue": { "@type": "xsd:float" } },
+  "@id": "http://example.org/cars/for-sale#tesla",
+  "@type": "gr:Offering",
+  "gr:name": "Used Tesla Roadster",
+  "gr:description": "Need to sell fast and furiously",
+  "gr:hasBusinessFunction": "gr:Sell",
+  "gr:acceptedPaymentMethods": "gr:Cash",
+  "gr:hasPriceSpecification": { "gr:hasCurrencyValue": "85000",
+                                "gr:hasCurrency": "USD" },
+  "gr:includes": { "@type": ["gr:Individual", "pto:Vehicle"],
+                   "gr:name": "Tesla Roadster",
+                   "foaf:page": "http://www.teslamotors.com/roadster" } }</pre>`,q:'The "title" of the offering is defined in <code>http://purl.org/goodrelations/v1#</code>.',o:['True','False'],a:[0],e:'Its name uses gr:name, which expands into the GoodRelations namespace.'},
+{s:'past',q:'The car on sale is defined in <code>https://www.tesla.com/en_GB/api</code>.',o:['True','False'],a:[1],e:'The teslaApi prefix is declared but never used. The car is a blank node whose foaf:page is teslamotors.com.'},
+{s:'past',q:'The only possible values for the prices are integers.',o:['True','False'],a:[1],e:'gr:hasCurrencyValue is typed xsd:float.'},
+// ===== MOCK EXAM =====
+{s:'mock',q:'A client establishes a TCP session with a server. The server uses port 9090, and the client uses dynamically allocated port 30357. Once the session is established, the server sends two successive data segments containing 14 and 17 bytes, respectively. The client successfully receives both segments and then initiates termination of the session.<br><br>The client\'s initial sequence number is 13564, and the server\'s is 26387. The client has a 100-byte receive buffer. The buffer is initially empty and no data is removed from it until both data segments have been received. No data is pushed or marked as urgent. No TCP options are used, and the client sends no application data.<br><br>What is the sequence number in the final segment sent by the client?',m:1,o:['13597','None of the other options','13565','26419','13564','13566','26402'],a:[5],e:'SYN uses 13564. The client sends no data, so its FIN uses 13565. Its final segment is the ACK of the server\'s FIN, with seq 13566 (ack 26420). Full trace in the Transport notes.'},
+{s:'mock',q:'In the scenario described in Question 1, what is the acknowledgement number in the client\'s acknowledgement of the second data segment?',m:1,o:['26419','26402','26420','None of the other options','26418','13566'],a:[0],e:'Server SYN = 26387. Data 1: 26388–26401; data 2: 26402–26418. Next byte expected: 26419.'},
+{s:'mock',q:'A browser sends <code>POST /resource/ HTTP/1.1</code> with <code>Host: example1.org</code>. The server wants the browser to use the Post/Redirect/Get pattern and access the newly created resource <code>/resource/7893/</code>. Which of the following responses and follow-up requests is correct?',m:1,o:['HTTP/1.1 303 See Other, Location: /resource/ — followed by GET /resource/ HTTP/1.1','HTTP/1.1 202 Found, Location: /resource/7893/ — followed by GET /resource/7893/ HTTP/1.1','HTTP/1.1 303 See Other, Location: /resource/7893/ — followed by GET /resource/7893/ HTTP/1.1','None of the other options','HTTP/1.1 303 See Other, Content-Location: /resource/7893/ — followed by GET /resource/7893/ HTTP/1.1'],a:[2],e:'303 + Location redirects to the new resource. 202 is Accepted (and "Found" is 302); Content-Location does not redirect; the first option points back at the collection.'},
+{s:'mock',q:`A browser visiting https://myapp.com/ is redirected to an OAuth-like authorisation server hosted at http://authorise.myapp.com/. The login page requests a username and password. The browser sends this request over HTTP:<pre>POST /authorize?callback=https://myapp.com/ HTTP/1.1
+Host: authorise.myapp.com
+User-Agent: Firefox
+Accept: */*
+Content-Length: 29
+Content-Type: application/x-www-form-urlencoded
+
+username=alice&amp;password=pass1</pre>If the credentials are correct, the server redirects back to https://myapp.com/. As a security consultant, select all the statements that are true.`,m:1,o:['HTTPS is needed to protect application data, but the authorisation server can use HTTP because the first redirect comes from the trusted https://myapp.com/.','An attacker on the network could modify the login request before it reaches the authorisation server.','None of the other options','The application/x-www-form-urlencoded content type protects the username and password in the request body.','Anyone capturing the HTTP traffic could recover the password without needing to crack any encryption.','The request shown does not use HTTP Basic Authentication.'],a:[1,4,5],e:'Plain HTTP gives no confidentiality or integrity, whatever page redirected there. Form encoding only escapes characters. Basic auth would use an Authorization header.'},
+{s:'mock',q:`Consider an IP router with the following routing table.<div class="scroll"><table><tr><th>Line</th><th>Destination</th><th>Netmask</th><th>Gateway</th><th>Interface</th></tr><tr><td>line1</td><td>0.0.0.0</td><td>0.0.0.0</td><td>10.0.154.12</td><td>eth22</td></tr><tr><td>line2</td><td>135.167.168.0</td><td>255.255.252.0</td><td>10.0.180.19</td><td>eth29</td></tr><tr><td>line3</td><td>135.167.134.0</td><td>255.255.254.0</td><td>10.0.180.12</td><td>eth22</td></tr><tr><td>line4</td><td>135.167.0.0</td><td>255.255.0.0</td><td>10.0.154.19</td><td>eth29</td></tr></table></div>An incoming IP packet has destination address <code>135.167.135.60</code>. Which routing table entry determines the packet's next hop?`,o:['None of the other options','line2','line3','line4','line1'],a:[2],e:'line3 (/23) covers 135.167.134.0–135.255; line4 (/16) also matches but is shorter. line2 covers 168–171 only.'},
+{s:'mock',q:'In the scenario described in Question 5, to which next-hop address is the packet forwarded?',o:['None of the other options','255.255.254.0','10.0.180.12','135.167.0.0','10.0.154.12','10.0.180.19','135.167.134.0','10.0.154.19'],a:[2],e:'The gateway on line3.'},
+{s:'mock',q:'Select all statements that describe how TCP provides reliable transmission.',m:1,o:['The receiver holds fragments until its receive window is large enough to process them.','The receiver acknowledges received data using sequence numbers, and the sender can retransmit after a timeout or after receiving enough duplicate acknowledgements.','TCP uses cumulative acknowledgements, where an ACK typically indicates that all bytes up to a certain sequence number have been received.','The receiver holds IP fragments until it can reassemble a complete datagram.','None of the other options','The sender acknowledges segments by sequence number and retransmits when fragmentation occurs or the receive window changes.'],a:[1,2],e:'A and D mix in IP fragmentation; F has the sender acknowledging, which is backwards.'},
+{s:'mock',q:'A TCP connection is established between two hosts near each other on a fast network. A long series of data segments is successfully transmitted and acknowledged. The first data segment has sequence number 1,234,567,890, and the final acknowledgement number is 4,234,567,891. How many bytes of data were received?',m:1,o:['2,999,999,999','3,000,000,002','3,000,000,001','4,234,567,891','None of the other options','4,234,567,890','3,000,000,000'],a:[2],e:'Final ACK − first sequence number = 3,000,000,001 (the bytes 1,234,567,890 to 4,234,567,890 inclusive).'},
+{s:'mock',q:'A TCP segment with sequence number 4,234,567,891 is sent and received successfully, but the acknowledgement 4,234,568,891 is lost on the return journey. Assume congestion control is not in effect. Which of the following correctly describes something that <i>might</i> happen next? Select ALL correct answers.',m:1,o:['None of the other options.','The receive window does not allow sending another packet, so the sender waits until the retransmission timeout expires and retransmits the segment beginning at 4,234,568,891.','The sender receives ACK = 4,234,569,891, infers that all bytes up to 4,234,569,890 have been received successfully, and therefore does not retransmit the segment beginning at 4,234,567,891.','The receive window allows sending another packet, so the sender continues transmitting. The next segment of 1000 bytes is received and causes an acknowledgement with number 4,234,569,891. The sender receives this acknowledgement and does not retransmit.','The receive window allows sending another packet, so the sender continues transmitting. The next segment of 1000 bytes is received and causes an acknowledgement with number 4,234,568,891. The sender receives this acknowledgement and concludes that both segments were received successfully.','The receive window allows sending another packet, so the sender continues transmitting. The receiver successfully receives the next 1000-byte segment and returns ACK = 4,234,569,891, but this acknowledgement arrives after the retransmission timer expires. The sender may retransmit the segment beginning at 4,234,567,891 even though it has already been received.','The receive window does not allow sending another packet, so the sender waits until the retransmission timeout expires and retransmits the segment beginning at 4,234,567,891.','The sender receives several duplicate acknowledgements with value 4,234,568,891 generated by later out-of-order arrivals and retransmits the segment beginning at 4,234,567,891 before the timeout expires.','The receiver detects that its acknowledgement was lost and therefore sends another ACK = 4,234,568,891 without receiving any additional data.'],a:[2,3,5,6],e:'A later cumulative ACK covers the lost one (C, D). A late ACK can mean a needless retransmission (F). With the window closed, the timer fires and the unacknowledged segment (starting 4,234,567,891) is resent (G). B and H resend the wrong segment; E has the wrong ACK value for two segments; a receiver cannot detect a lost ACK (I).'},
+{s:'mock',q:'Select ALL the correct statements.',m:1,o:['TCP provides multiplexing via port numbers.','HTTP retains no protocol state from one request to another.','TCP provides framing.','None of the other options','A protocol layered on top of UDP could provide reliability mechanisms.','HTTP request headers include a checksum.','HTTP is a transport-layer protocol.','TCP\'s checksum calculation excludes the payload data.'],a:[0,1,4],e:'TCP is a byte stream with no message boundaries; HTTP has no checksum and sits above transport; TCP\'s checksum covers header and payload.'},
+{s:'mock',q:'Select ALL correct statements about mark-up languages.',m:1,o:['None of the options.','An element (tag) has a unique meaning and that is why an application using XML can exchange data with any other application also using XML.','HTML and XML have both the same purpose of creating documents to be rendered by browsers.','XML documents can only be validated using JSON Schema.','Tags in XML are case insensitive. For example: &lt;firstName&gt;, &lt;Firstname&gt; and &lt;FIRSTname&gt; represent the same element.'],a:[0],e:'Every statement is false: tags have no universal meaning (hence namespaces and schemas), XML is for data, it is validated with DTD/XSD, and it is case-sensitive.'},
+{s:'mock',q:`Select all correct statements about this HTML form, developed to interact with the Virtual Cabinet (vcab) REST API.<pre>&lt;form action="/action.php" method="get"&gt;
+ &lt;label for="ilabel"&gt;Award item label:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" id="ilabel" name="ilabel" value="Best Article at WWW2020" size="100"&gt;
+ &lt;label for="iorganisation"&gt;Issuing organisation:&lt;/label&gt;&lt;br&gt;
+ &lt;input type="text" id="iorganisation" name="iorganisation"
+        value="The Web Conference 2020" size="100"&gt;
+ &lt;label for="idate"&gt;Issuing date (approx):&lt;/label&gt;&lt;br&gt;
+ &lt;input type="date" id="idate" name="idate" value="2020-04-20"&gt;
+ &lt;label for="itype"&gt;Type:&lt;/label&gt;&lt;br&gt;
+ &lt;select id="itype" name="itype" multiple&gt;
+   &lt;option&gt;Departmental awards&lt;/option&gt;
+   &lt;option selected&gt;Best paper by academics&lt;/option&gt;
+   &lt;option selected&gt;Best paper by students&lt;/option&gt;
+   &lt;option&gt;Student prize&lt;/option&gt;
+ &lt;/select&gt;
+ &lt;label for="ifile"&gt;Attachment:&lt;/label&gt;
+ &lt;input type="file" id="ifile" name="ifile" multiple&gt;
+ &lt;label for="icomment"&gt;Comments:&lt;/label&gt;&lt;br&gt;
+ &lt;textarea name="icomment" rows="10" cols="98"&gt;Include any comments about the award item here...&lt;/textarea&gt;
+ &lt;input type="submit" value="Submit"&gt;
+&lt;/form&gt;</pre>`,m:1,o:['With the default values hardcoded on the form, the URL would be appended by "/action.php?ilabel=Best+Article+at+WWW2020&amp;iorganisation=The+Web+Conference+2020&amp;idate=2020-04-20&amp;itype=Best+paper+by+academics&amp;itype=Best+paper+by+students&amp;ifile=&amp;icomment=Include+any+comments+about+the+award+item+here..."','None of the options.','Only one file can be attached for an award item.','If files are selected by the user and submitted, there will be errors on the server side of the application.','The maximum number of characters in the field "Issuing organization" is 100.','Depending on the browser, the input type date offers a date picker.','The element "itype" can be configured to be required and to allow only one item to be selected.'],a:[0,5,6],e:'a: GET puts every named control in the query, both selected itype options, an empty ifile, spaces as +. c: multiple allows several files. d: with GET the files are just not uploaded (only names at most); an error is not guaranteed, though real uploads need POST + multipart/form-data. e: size is the visible width; maxlength limits characters.'},
+{s:'mock',pre:`<p>RDF data for questions 13 and 14 (prefixes: ont = dbpedia ontology, prop = dbpedia property, kclo = exam ontology, kclr = exam resources):</p><pre>kclr:Giselle ont:parent kclr:Pierre ; prop:birthDate "2008-12-31"^^xsd:date ;
+  prop:name "Giselle" ; kclo:gender "female" ; a ont:Person .
+kclr:Paul prop:birthDate "1948-05-14"^^xsd:date ; prop:name "Paul" ;
+  kclo:pet kclr:PolkaDotBovine , kclr:HoneyBovine ; kclo:gender "male" ; a ont:Person .
+kclr:PolkaDotBovine prop:name "Polka Dot" ; kclo:colour "white" ;
+  kclo:gender "female" ; kclo:weight 718.2 ; a kclo:Bovine .
+kclr:SunriseEquine prop:name "Sunrise" ; kclo:colour "brown" ;
+  kclo:gender "male" ; kclo:weight 400.9 ; a kclo:Equine .
+kclr:CaramelOvine prop:name "Caramel" ; kclo:colour "golden" ;
+  kclo:gender "male" ; kclo:weight 110.6 ; a kclo:Ovine .
+kclr:HoneyBovine prop:name "Honey" ; kclo:colour "grey" ;
+  kclo:gender "male" ; kclo:weight 1000.8 ; a kclo:Bovine .
+kclr:Pierre ont:parent kclr:Paul ; prop:birthDate "1976-11-03"^^xsd:date ;
+  prop:name "Pierre" ; kclo:pet kclr:SunriseEquine ; kclo:gender "male" ; a ont:Person .
+ont:Person rdfs:subClassOf kclo:Creature .
+kclo:Animal a rdfs:Class ; rdfs:label "animal" ; rdfs:subClassOf kclo:Creature .
+kclo:Bovine a rdfs:Class ; rdfs:subClassOf kclo:Animal .
+kclo:Creature a rdfs:Class ; rdfs:label "creature" .
+kclo:Equine a rdfs:Class ; rdfs:subClassOf kclo:Animal .
+kclo:Ovine a rdfs:Class ; rdfs:subClassOf kclo:Animal .
+kclo:pet a rdf:Property ; rdfs:domain ont:Person ; rdfs:range kclo:Animal .
+kclo:gender a rdf:Property ; rdfs:domain kclo:Creature ; rdfs:range xsd:string .
+kclo:weight a rdf:Property ; rdfs:comment "weight in kilograms" ;
+  rdfs:domain kclo:Creature ; rdfs:range xsd:decimal .</pre>`,q:'Select ALL the correct statements given the RDF data.',m:1,o:['Only Polka Dot, Caramel and Sunrise are Animals.','The direct and indirect classes of Creature are Person, Animal, Equine, Bovine and Ovine.','Only things that are person have a gender.','None of the options.','Only Giselle does not have a pet.'],a:[1,4],e:'a misses Honey (also a Bovine). c: the animals have gender too (domain Creature). e is true among the people, which is the intended reading; the animals have no pets either, which makes it arguable.'},
+{s:'mock',q:`Using the same RDF data, select ALL CORRECT statements where the pair SPARQL query / results is valid.
+<pre>a. select ?thing where { ?type rdfs:subClassOf+ kclo:Animal . ?thing a ?type . }
+   → PolkaDotBovine, HoneyBovine, SunriseEquine, CaramelOvine
+b. select ?pet where { { kclr:Pierre kclo:pet ?pet . } UNION { kclr:Paul kclo:pet ?pet . } }
+   → PolkaDotBovine, HoneyBovine, SunriseEquine, CaramelOvine
+c. select ?name where { ?type rdfs:subClassOf+ kclo:Animal . ?thing a ?type .
+                        ?thing dbp:name ?name }
+   → PolkaDotBovine, HoneyBovine, SunriseEquine, CaramelOvine
+e. select ?subSpecies where { ?subSpecies rdfs:subClassOf kclo:Creature . }
+   → ont:Person, kclo:Animal</pre>`,m:1,o:['a','b','c','None of the options.','e'],a:[0,4],e:'b wrongly includes Caramel, who is nobody\'s pet. c returns names (literals), not resource IRIs, and uses an undeclared dbp: prefix. e has no +, so only direct subclasses: Person and Animal.'},
+{s:'mock',q:'Select ALL correct statements about JSON',m:1,o:['None of the options.','The key of a JSON value is always a string.','JSON objects are always represented by triples.','JSON is generally easier to parse than XML.','Date is a valid data type in JSON.'],a:[1,3],e:''},
+{s:'mock',pre:`<p>Consider these JSON Schema fragments:</p><pre>A) { "type": "array", "items": { "type": "number" } }
+B) { "type": "array", "contains": { "type": "number" } }</pre><p>And the arrays:</p><pre>1) [1, 2, 3, 4, 5]
+2) [1, 2, "3", 4, 5]
+3) []
+4) ["life", "universe", "everything", 42]
+5) ["life", "universe", "everything", "forty-two"]</pre>`,q:'Which arrays will pass validation (A)?',m:1,o:['1','2','3','4','5','None of the options.'],a:[0,2],e:'Every item must be a number. The empty array has nothing to fail.'},
+{s:'mock',q:'Which arrays will pass validation (B)?',m:1,o:['1','2','3','4','5','None of the options.'],a:[0,1,3],e:'At least one item must be a number: 42 counts; [] and the all-string array fail.'},
+{s:'mock',q:'Given <code>document.getElementById("demo2").innerHTML = 5+5+"5";</code> what would be displayed in the demo2 element?',o:['None of the options','555','15','10','105'],a:[4],e:'5+5 = 10 first, then 10 + "5" = "105".'},
+{s:'mock',q:`A review page at https://example.org/reviews/pose contains this fragment. A team inspects the extracted RDF without applying inference.<pre>&lt;section about="https://example.org/series/pose"&gt;
+ &lt;h2 property="http://purl.org/dc/terms/title"&gt;Pose&lt;/h2&gt;
+ &lt;p&gt;Created by
+  &lt;a property="http://purl.org/dc/terms/creator"
+     href="https://example.org/people/ryan"&gt;Ryan Murphy&lt;/a&gt;
+  and Brad Falchuk.
+ &lt;/p&gt;
+&lt;/section&gt;</pre>Select ALL the statements that match the extracted RDF.`,m:1,o:['None of the other options.','Changing the link text from "Ryan Murphy" to "R. Murphy" would change the object of the creator triple, even if the href stayed the same.','The review page is the subject of the title triple.','The creator\'s IRI is the subject of the title triple.','The fragment produces a creator triple for Brad Falchuk because his name follows the annotated link.','Removing property from the creator link would still produce the same creator triple because the link has an href.','The creator triple points from the person\'s IRI to the series IRI.','The paragraph becomes the subject of the creator triple because the link is nested inside it.'],a:[0],e:'about makes the series the subject of both triples; the creator object is the href IRI (link text irrelevant); plain text makes no triple; without property there is no triple; the triple runs series → person.'},
+{s:'mock',q:`A reserve uses this JSON-LD to describe a wetland:<pre>{
+ "@context": {
+  "Habitat": "https://conservation.example/vocab/Habitat",
+  "locatedIn": "https://conservation.example/vocab/locatedIn"
+ },
+ "@id": "https://conservation.example/habitats/wetland-7",
+ "@type": "Habitat",
+ "locatedIn": { "@id": "https://conservation.example/reserves/north-marsh" }
+}</pre>Select ALL the correct statements that describe the graph or explain how another publisher could connect to it.`,m:1,o:['Changing the habitat\'s @id while keeping its type and location would preserve the original RDF subject.','The habitat node has a type assertion using https://conservation.example/vocab/Habitat.','The reserve automatically inherits the Habitat type because its reference is nested inside the habitat description.','None of the other options.','The locatedIn edge points to a named reserve node.','A publisher could use a different short key for locatedIn and still produce the same RDF predicate by mapping it to the same IRI.','A second graph that uses the exact same reserve IRI can contribute statements about that same node.'],a:[1,4,5,6],e:'@id is the subject, so changing it changes the node. Nesting a reference does not copy types. Predicates are IRIs, so the short key is only a label, and shared IRIs let graphs merge.'},
+{s:'mock',q:'A volunteer looks up <code>https://wildlife.example/species/otter#record</code>. The HTTP trace shows a successful request for <code>/species/otter</code>. The returned JSON-LD includes the fragment identifier and an external taxonomy identifier represented as a plain string. The context maps the property name but applies no IRI coercion. No licence information appears in the response. Select ALL the conclusions that are supported by the evidence.',m:1,o:['The taxonomy value becomes a graph link solely because the string begins with https://.','None of the other options.','A successful HTTPS response establishes that the record is openly licensed.','The lookup proves that a public SPARQL endpoint is available.','The successful lookup verifies that the external taxonomy identifier refers to the correct species.','The returned document cannot describe the node identified by #record because the fragment was absent from the request.','Using a fragment identifier establishes that the dataset meets the five-star criteria.','The server received #record as part of the HTTP request target.'],a:[1],e:'Without "@type":"@id" a string stays a string. The fragment is never sent, yet the document can describe it. Nothing shown proves a licence, an endpoint, correctness or five stars.'}
+];
+
+const SKEY='insrev1';
+let st={};try{st=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(st))}catch(e){}};
+const L='ABCDEFGHIJ';
+
+document.getElementById('main').innerHTML=SECS.map(s=>{
+ const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.s===s.id);
+ return `<section class="band sec" id="${s.id}"><div class="wrap">
+ <h2>${s.name}</h2><p class="lead">${s.lead}</p>
+ ${s.notes?`<div class="notes">${s.notes}</div>`:''}
+ ${s.w?`<div class="worked"><h3 class="ph">Worked examples: ${s.name.toLowerCase()}</h3><div class="wkgrid">${s.w}</div></div>`:''}
+ ${qs.length?`<div class="qs"><h3 class="ph">${s.extra?qs.length+' questions':'Practice: '+s.name.toLowerCase()+' ('+qs.length+' questions)'}</h3>
+ ${qs.map(([q,i],k)=>`<div class="q" id="q${i}" data-i="${i}">
+  ${q.pre||''}<div><span class="n">${k+1}.</span>${q.q}</div>
+  <span class="kind">${q.m?'Select one or more:':'Select one:'}</span>
+  ${q.o.map((o,j)=>`<label class="opt"><input type="${q.m?'checkbox':'radio'}" name="r${i}" value="${j}"><span>${L[j]}. ${o}</span><span class="tag"></span></label>`).join('')}
+  <div class="act"><button class="btn fill" type="button" data-chk="${i}">Check</button><button class="btn" type="button" data-clr="${i}">Try again</button></div>
+  <div class="fb" hidden></div></div>`).join('')}
+ </div>`:''}</div></section>`}).join('');
+
+const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+function mark(i,picked){
+ const q=Q[i],el=document.getElementById('q'+i),opts=el.querySelectorAll('.opt');
+ opts.forEach((o,j)=>{const inp=o.querySelector('input');inp.checked=picked.includes(j);o.className='opt';const t=o.querySelector('.tag');t.textContent='';
+  const c=q.a.includes(j),p=picked.includes(j);
+  if(p&&c){o.classList.add('ok');t.textContent='Correct'}
+  else if(p&&!c){o.classList.add('no');t.textContent='Incorrect'}
+  else if(!p&&c){o.classList.add('miss');t.textContent='Missed'}});
+ const right=same(picked,q.a),fb=el.querySelector('.fb');
+ fb.hidden=false;fb.innerHTML=`<b class="${right?'r':'w'}">${right?'Right.':'Not quite.'}</b> Answer: ${q.a.map(x=>L[x]).join(', ')}. ${q.e}`;
+}
+function clear(i){
+ const el=document.getElementById('q'+i);
+ el.querySelectorAll('.opt').forEach(o=>{o.className='opt';o.querySelector('.tag').textContent='';o.querySelector('input').checked=false});
+ el.querySelector('.fb').hidden=true;
+}
+function tally(){
+ let tr=0,ta=0;const per={};
+ SECS.forEach(s=>per[s.id]={r:0,a:0,t:0});
+ Q.forEach((q,i)=>{per[q.s].t++;const v=st[i];if(v){per[q.s].a++;ta++;if(v.ok){per[q.s].r++;tr++}}});
+ document.getElementById('tot').textContent=`${tr} right · ${ta} / ${Q.length} done`;
+ SECS.forEach(s=>{const p=per[s.id],a=document.querySelector(`#stack a[href="#${s.id}"]`);if(!a)return;
+  a.querySelector('.sc').textContent=`${p.r}/${p.t}`;a.querySelector('.bar i').style.width=(100*p.r/p.t)+'%'});
+}
+document.getElementById('stack').innerHTML=[...SECS].filter(s=>!s.extra).reverse().map(s=>`<a class="layer" href="#${s.id}"><b>${s.name}</b><small>${s.sub}</small><span class="sc">0/0</span><span class="bar"><i></i></span></a>`).join('');
+document.getElementById('links').innerHTML=SECS.map(s=>`<a href="#${s.id}">${s.name}</a>`).join('')+'<a href="#key">Answer key</a>';
+
+document.getElementById('main').addEventListener('click',ev=>{
+ const c=ev.target.closest('[data-chk]'),r=ev.target.closest('[data-clr]');
+ if(c){const i=+c.dataset.chk,el=document.getElementById('q'+i);
+  const picked=[...el.querySelectorAll('input:checked')].map(x=>+x.value);
+  if(!picked.length){const fb=el.querySelector('.fb');fb.hidden=false;fb.textContent='Pick at least one option first.';return}
+  mark(i,picked);if(!st[i]){st[i]={p:picked,ok:same(picked,Q[i].a)};save()}else{st[i].p=picked;save()}tally()}
+ if(r){const i=+r.dataset.clr;clear(i);delete st[i];save();tally()}
+});
+document.getElementById('reset').addEventListener('click',()=>{Object.keys(st).forEach(k=>clear(+k));st={};save();tally()});
+Object.keys(st).forEach(k=>{if(Q[k])mark(+k,st[k].p)});
+tally();
+
+
+const hx=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sIn=document.getElementById('subIn'),sOut=document.getElementById('subOut');
+function sub(){
+ const m=sIn.value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\/(\d{1,2})$/);
+ if(!m||m.slice(1,5).some(x=>+x>255)||+m[5]>32){sOut.innerHTML='<p class="err">Type an address like 172.16.93.140/21 (each byte 0–255, prefix 0–32).</p>';return}
+ const o=m.slice(1,5).map(Number),n=+m[5];
+ const ip=(((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3])>>>0;
+ const mask=n===0?0:(0xFFFFFFFF<<(32-n))>>>0;
+ const net=(ip&mask)>>>0,bc=(net|(~mask>>>0))>>>0;
+ const q=x=>[x>>>24,(x>>>16)&255,(x>>>8)&255,x&255];
+ const dot=x=>q(x).join('.'),bin=x=>q(x).map(v=>v.toString(2).padStart(8,'0')).join('.');
+ const hosts=n===32?1:n===31?2:2**(32-n)-2;
+ let step;
+ if(n%8===0||n===32){step=`The prefix ends on a byte boundary: keep the first ${n/8} byte(s) and set the rest to 0 for the network, 255 for the broadcast.`}
+ else{const i=Math.floor(n/8),mb=q(mask)[i],blk=256-mb,no=Math.floor(o[i]/blk)*blk;
+  step=`Byte ${i+1} holds the boundary (${n%8} ones = ${mb}). Block size = 256 − ${mb} = ${blk}. Largest multiple of ${blk} not above ${o[i]} is ${no}, so the network's byte ${i+1} is ${no} and the broadcast's is ${no}+${blk}−1 = ${no+blk-1}.`}
+ const range=n<=30?`${dot(net+1)} to ${dot(bc-1)}`:'(no separate host range)';
+ sOut.innerHTML=`<pre class="bits">address      ${dot(ip)}
+${bin(ip)}
+mask /${n}     ${dot(mask)}
+${bin(mask)}
+AND (network) ${dot(net)}
+${bin(net)}
+OR ~mask (broadcast) ${dot(bc)}
+${bin(bc)}</pre>
+<ol class="steps"><li>Host bits = 32 − ${n} = ${32-n}; mask = all ones shifted left ${32-n} places.</li><li>${step}</li><li>Usable hosts: ${range}; count = ${n>=31?hosts:'2^'+(32-n)+' − 2 = '+hosts}.</li></ol>`;
+}
+sIn.addEventListener('input',sub);sub();
+
+const fL=document.getElementById('frL'),fM=document.getElementById('frM'),fO=document.getElementById('frOut');
+function frag(){
+ const L=Math.floor(+fL.value),M=Math.floor(+fM.value),H=20;
+ if(!(L>H)||!(M>=H+8)||L>65535){fO.innerHTML='<p class="err">Use a total length between 21 and 65535 and an MTU of at least 28.</p>';return}
+ if(L<=M){fO.innerHTML=`<p class="ans">${L} ≤ MTU ${M}: no fragmentation needed, 1 datagram.</p>`;return}
+ const data=L-H,room=M-H,per=Math.floor(room/8)*8,n=Math.ceil(data/per);
+ if(n>200){fO.innerHTML='<p class="err">That makes more than 200 fragments; try a bigger MTU.</p>';return}
+ let rows='',start=0;
+ for(let k=1;k<=n;k++){const d=Math.min(per,data-start);rows+=`<tr><td>${k}</td><td>${d}</td><td>${start}</td><td>${start/8}</td><td>${k<n?1:0}</td><td>${d+H}</td></tr>`;start+=d}
+ fO.innerHTML=`<ol class="steps"><li>Data = ${L} − 20 = ${data} bytes.</li><li>Room per fragment = ${M} − 20 = ${room}${room===per?` (already a multiple of 8)`:`, rounded down to a multiple of 8 = ${per}`}.</li><li>Fragments = ⌈${data} ÷ ${per}⌉ = <b>${n}</b>.</li></ol>
+<div class="scroll"><table><tr><th>Fragment</th><th>Data bytes</th><th>Data starts at</th><th>Offset field</th><th>MF</th><th>Total length</th></tr>${rows}</table></div>`;
+}
+fL.addEventListener('input',frag);fM.addEventListener('input',frag);frag();
+
+const bM=document.getElementById('b64M'),bI=document.getElementById('b64In'),bO=document.getElementById('b64Out');
+const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const b8=v=>v.toString(2).padStart(8,'0'),b6=v=>v.toString(2).padStart(6,'0');
+function b64(){
+ const v=bI.value;
+ if(bM.value==='e'){
+  const by=[...new TextEncoder().encode(v)];
+  if(!by.length){bO.innerHTML='<p class="q0">Type some text.</p>';return}
+  let out='',lines=[];
+  for(let i=0;i<by.length;i+=3){
+   const g=by.slice(i,i+3),bits=g.map(b8).join(''),padBits=bits.padEnd(Math.ceil(bits.length/6)*6,'0');
+   const six=padBits.match(/.{6}/g),vals=six.map(x=>parseInt(x,2)),ch=vals.map(x=>AL[x]).join('')+'='.repeat(3-g.length);
+   out+=ch;
+   if(lines.length<6)lines.push(`bytes ${g.join(', ')} → ${g.map(b8).join(' ')}\n  6-bit ${six.join(' ')}${padBits.length>bits.length?' (zero-padded)':''}\n  values ${vals.join(', ')} → ${ch}`);
+  }
+  bO.innerHTML=`<pre>${hx(lines.join('\n'))}${by.length>18?'\n…':''}</pre><p class="ans">${hx(out)}</p><p class="q0">${by.length} byte(s) → ${out.length} characters, ${(3-by.length%3)%3} padding.</p>`;
+ }else{
+  const t=v.trim();
+  if(!/^[A-Za-z0-9+/]*={0,2}$/.test(t)||t.length%4!==0||!t.length){bO.innerHTML='<p class="err">Base64 uses A–Z a–z 0–9 + / with up to two = at the end, and its length is a multiple of 4.</p>';return}
+  const pad=(t.match(/=+$/)||[''])[0].length,core=t.replace(/=+$/,'');
+  const vals=[...core].map(c=>AL.indexOf(c)),bits=vals.map(b6).join('');
+  const nb=t.length/4*3-pad,bytes=[];for(let i=0;i<nb;i++)bytes.push(parseInt(bits.slice(i*8,i*8+8),2));
+  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(bytes))}catch(e){text='(not valid UTF-8 text; bytes shown above)'}
+  bO.innerHTML=`<pre>${hx([...core].slice(0,24).map((c,i)=>`${c}=${vals[i]}`).join(' '))}${core.length>24?' …':''}
+6-bit: ${hx(vals.slice(0,12).map(b6).join(' '))}${vals.length>12?' …':''}
+bytes: ${hx(bytes.slice(0,12).join(', '))}${bytes.length>12?' …':''}</pre><p class="ans">${hx(text)}</p><p class="q0">${t.length} characters → 3 × ${t.length/4} − ${pad} = ${nb} byte(s).</p>`;
+ }
+}
+bM.addEventListener('change',b64);bI.addEventListener('input',b64);b64();
+
+document.querySelectorAll('.wk pre').forEach(e=>{if(/\S {2,}\S/.test(e.textContent)||/^ {2,}\S/m.test(e.textContent)){e.classList.add('tbl');const h=document.createElement('div');h.className='swipe';h.textContent='↔ Swipe the box sideways to see the rest';e.after(h)}});
+function swipeHints(){document.querySelectorAll('pre.tbl').forEach(e=>{const h=e.nextElementSibling;if(h&&h.classList.contains('swipe'))h.classList.toggle('on',e.scrollWidth>e.clientWidth+1)})}
+addEventListener('resize',swipeHints);setTimeout(swipeHints,0);
+const KEYS=[
+{t:'Mock exam (1 December)',rows:[
+['Q1','F. 13566','SYN uses 13564, FIN uses 13565, so the final ACK (after the server\'s FIN) carries seq 13566. See the trace in the Transport notes.'],
+['Q2','A. 26419','Server data: 26388–26401 (14 B), 26402–26418 (17 B). ACK = next byte = 26419.'],
+['Q3','C','303 See Other with Location: /resource/7893/, then GET /resource/7893/. 202 is not a redirect; Content-Location does not redirect; A points at the wrong URL.'],
+['Q4','B, E, F','Plain HTTP can be read and changed; form encoding protects nothing; it is not Basic auth. A is false: the login page itself must be on HTTPS.'],
+['Q5','C. line3','135.167.135.60 matches line3 (/23: 134.0–135.255) and line4 (/16); line3 is the longer prefix. line2 covers 168–171 only.'],
+['Q6','C. 10.0.180.12','line3\'s gateway.'],
+['Q7','B, C','A and D describe IP fragment reassembly, not TCP reliability; F mixes up who acknowledges.'],
+['Q8','C. 3,000,000,001','4,234,567,891 − 1,234,567,890.'],
+['Q9','C, D, F, G','A later cumulative ACK makes the lost one harmless (C, D); a late ACK can cause a spurious retransmission (F); with a closed window the timer fires and the original segment is resent (G). B and H name the wrong segment, E has the wrong ACK, and a receiver cannot detect a lost ACK (I).'],
+['Q10','A, B, E','TCP is a byte stream (no framing); HTTP has no checksum and is not transport layer; TCP\'s checksum includes the payload.'],
+['Q11','a. None of the options','b: tags have no universal meaning; c: XML is for data, not rendering; d: XML uses DTD/XSD, not JSON Schema; e: XML is case-sensitive.'],
+['Q12','a, f, g','a is the right GET query (two itype values, empty ifile, + for spaces). size is width, not a limit (e false); multiple allows several files (c false). d is false: with GET the files are simply not sent; there is no guaranteed server error, but uploads need POST + multipart.'],
+['Q13','b (and e if read as "among the people")','Honey is also a Bovine (a false); animals have gender too (c false). Giselle is the only person with no pet; the animals have none either, so e is ambiguous.'],
+['Q14','a, e','b wrongly lists Caramel, who is nobody\'s pet. c selects ?name but shows IRIs, and uses an undeclared dbp: prefix.'],
+['Q15','b, d','Keys are strings; JSON is easier to parse than XML. No triples, no date type.'],
+['Q16','a, c (arrays 1 and 3)','items requires every element to be a number; [] passes.'],
+['Q17','a, b, d (arrays 1, 2, 4)','contains needs at least one number; [] and the all-string array fail.'],
+['Q18','e. 105','5+5 = 10, then 10+"5" = "105".'],
+['Q19','None of the other options','The section\'s about makes the series the subject of both triples; the creator object is the href IRI, so link text and Brad Falchuk\'s plain text do not matter; no property, no triple.'],
+['Q20','Type assertion; locatedIn points to a named node; different key mapped to same IRI; second graph with same IRI','Changing @id changes the subject; nesting does not copy types to the reserve.'],
+['Q21','None of the other options','The fragment is not sent but the document can describe it; plain strings are not links; HTTPS says nothing about licences, SPARQL endpoints or five stars.']]},
+{t:'Week 1 quiz: IP',rows:[
+['Mask b1–b4','255, 255, 252, 0','/22 = 255.255.252.0. The address bytes (155, 220, 174, 225) are not the mask.'],
+['Usable devices','1022','2^10 − 2.'],
+['127.0.0.6','loopback device','127.0.0.0/8.'],
+['IP header min','20 bytes',''],
+['Encapsulation','Transport messages in IP',''],
+['TTL','Limits lifespan to avoid loops','Not a time to wait for an ACK.'],
+['Ping 22.868 ms','national','LAN is about 1 ms.'],
+['Ping 211.543 ms','inter-continental',''],
+['Ping 0.098 ms','localhost',''],
+['1208 B, MTU 524','3 fragments','1188 B of data, 504 per fragment.'],
+['10.187.15.20','ifc89','Matches 10.187.0.0/16.']]},
+{t:'Week 2 quiz: TCP',rows:[
+['Port 29999','bingbang','From the IANA registry.'],
+['TCP header min','20 bytes',''],
+['Port field','16 bits','Not 32.'],
+['TCP is','connection-oriented',''],
+['After FIN [p]','ACK [p+1] client to service',''],
+['Bytes 15680–15971','ACK 15972',''],
+['Segment > MSS','Split into segments routed independently','Not IP fragments.'],
+['MSS','Declared in the handshake by each side',''],
+['1 KB freed','ACK=15425, WIN=1024','']]},
+{t:'Weeks 3–4 quizzes: URIs, HTTP, REST, state',rows:[
+['/document/d/…/edit','path information',''],['usp=sharing','query string',''],['https','scheme',''],
+['Item 125 resource','/items/125',''],['Read only','GET /items/125',''],['Full replacement','PUT /items/125',''],
+['Tells it is JSON','Content-Type: application/json',''],['Quantity','The body',''],
+['204','Succeeded, no body',''],['404','Not found, handle as 4xx',''],['503','Temporarily unable','']
+,['Intermediary in front of servers','Gateway','The course\'s name for a reverse proxy.'],['Caches anywhere','yes',''],['Caches only client-side','no',''],
+['REST create','POST',''],['REST modify','PUT',''],['HTTP create or modify','PUT or POST',''],['PUT and GET idempotent','yes',''],['GET safe, POST/PUT not','yes',''],['POST idempotent','no',''],
+['HATEOAS 7 / 8 / 9','yes / no / no','Element of REST; not a standard spec; not a header.'],
+['HTTP stateless','yes',''],['Web session = TCP session','no',''],['Cookies manage state','yes',''],['Standardises HTTP','IETF','']]},
+{t:'Week 3 and 5 quizzes: Base64, auth, TLS',rows:[
+['100010011100110100100111','ic0n','100010|011100|110100|100111 = 34, 28, 52, 39.'],
+['Zm9v','011001100110111101101111','= "foo".'],
+['5 bytes','1 padding character','3 + 2.'],
+['100 characters','75 bytes if unpadded (73–75)','25 groups × 3 bytes, minus 1 per =. The question can only be exact if it assumes no padding.'],
+['Basic header password','swPie3!a4r2@Ud1suqnAo','Decodes to usr25048:swPie3!a4r2@Ud1suqnAo.'],
+['Basic header username','usr25048',''],
+['Missing Authorization','401 Unauthorized',''],
+['Basic auth','Should not be used without HTTPS',''],
+['TLS','Server always, client optionally',''],
+['Secure HTTP port','443','Not 433.'],
+['HTTPS participants hidden?','No: IP headers are in clear','']]},
+{t:'Week 7–8 quizzes: markup, JS, JSON, AJAX',rows:[
+['Markup sentences','c, d','Comments are ignored (a false); XML is not HTML (e false).'],
+['Valid XML tags','c. 1, 2, 4','<5Questions> starts with a digit; <> is empty; <true false> has a space.'],
+['postcode=a+b&city=c','e','Only e names the inputs postcode and city.'],
+['name=a+b&title=c','True',''],
+['bgcolor document','True (with a caveat)','It is valid HTML 4; those presentational attributes are obsolete in HTML5.'],
+['Table elements','table, tr, th','No tc; ol is a list.'],
+['head holds content','False',''],['Forms only input','False',''],['Encoded only with POST','False',''],['CSS presentation','True',''],
+['Only XML/JSON/HTML in AJAX','False',''],['JS runs','In the browser',''],['AJAX is a language','False',''],
+['JSON true','d, e',''],['readyState','True',''],['JavaScript true','a, e',''],['status = state changes','False',''],['AJAX aim synchronous','False',''],
+['JSON table','string · "price" · "Daniel" · false',''],['XHR async','True',''],['JS goes in','<script>','']]},
+{t:'Week 9 quizzes: JSON Schema, SOAP',rows:[
+['Representation A passes','5 only','A\'s address is a string, which fails 1–4 (object/array) and A\'s birthday fails 2; schema 6 is not even valid JSON.'],
+['Representation B passes','1 and 4','2 wants a number birthday, 3 an array address, 5 a string address. 4 allows B\'s extra street_address.'],
+['Basic types','null, array, object, boolean, string','(plus number, integer). No float or char.'],
+['Cannot check','d. meaning',''],
+['Not authorised','401',''],
+['Different languages','Language transparency',''],
+['Not in SOAP','Footer',''],
+['Tuple items (no additionalItems)','1, 4, 5','"Drive" is not in the enum; "Palais…" is not a number; extra items are allowed.'],
+['additionalItems: false','1, 6','5 and 7 have a fifth element.'],
+['additionalItems: string','1, 5, 6','7 adds a number.']]},
+{t:'Weeks 10–11 quizzes: ontologies, SPARQL, RDFa, Linked Data, JSON-LD',rows:[
+['No individuals','True',''],['Classes with subclasses','2','Publication and Event.'],
+['All Events have proceedings','False','Domain is Conference.'],['Proceedings classes','Book','Range is Book or Journal; Journal is not offered.'],
+['Only one individual with properties','True','ISWC_2020.'],
+['owl:Thing query returns the two ISWCs','False','Without a reasoner nothing is typed owl:Thing; with one, the book is returned too.'],
+['Query returns end dates','False','It selects ?x, the conference, not ?y.'],
+['RDFa statements','2',''],['Tom and Jerry query','d. ex:Tom, ex:Jerry','Results are IRIs.'],
+['equivalentClass = "can be"','False',''],['Linked Data principles','a, c',''],['5-star proprietary','False',''],['One lifecycle','False',''],
+['Offering title in goodrelations','True','gr:name.'],['Car defined in Tesla API','False','teslaApi is never used.'],['Prices only integers','False','Typed xsd:float.']]}
+];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.getElementById('keys').innerHTML=KEYS.map((k,i)=>`<details${i===0?' open':''}><summary>${k.t}</summary><div class="scroll"><table><tr><th>Question</th><th>Answer</th><th>Why</th></tr>${k.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</table></div></details>`).join('');
+}
+</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
