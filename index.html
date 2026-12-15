@@ -66,7 +66,7 @@ a{color:var(--g)}
  <div class="wrap">
   <div>
    <h1>Internet Systems revision</h1>
-   <p>Everything from the 60 lecture files, layer by layer, with step-by-step worked examples, three calculators that show their working, 141 new practice questions in the style of your KEATS quizzes, an exam-scope summary, plus every question from your quizzes and the full mock exam to try for real.</p>
+   <p>Everything from the 60 lecture files, layer by layer, with step-by-step worked examples, three calculators that show their working, 156 new practice questions, an unlimited Diffie–Hellman drill in the style of your KEATS quizzes, an exam-scope summary, plus every question from your quizzes and the full mock exam to try for real.</p>
    <p class="how">Tick your answers, press Check, and read the explanation. Your score is kept in this browser. The answer key for every quiz you sent, and the full mock exam, is at the end.</p>
   </div>
   <nav class="stack" id="stack" aria-label="Sections"></nav>
@@ -140,6 +140,12 @@ a{color:var(--g)}
 .swipe.on{display:block}
 @media (max-width:560px){.wk pre.tbl{font-size:12px}}
 .tool pre.bits{font-size:13px;line-height:1.5}
+.dhq{font-weight:600;margin:12px 0 8px}
+.dhopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;max-width:420px}
+.dhopts button{font:600 17px ui-monospace,Menlo,Consolas,monospace;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.dhopts button.ok{background:var(--g);color:#fff;border-color:var(--g)}
+.dhopts button.no{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.dhv{font-weight:700;margin:10px 0 4px}
 .tool .err{color:var(--bad);font-weight:600}
 @media(max-width:760px){.wkgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -558,6 +564,11 @@ scheme  authority (host:port) path         query      fragment</pre>
 <li>The eavesdropper saw 23, 5, 8 and 19 but not 6 or 15.</li>
 </ol>
 <p class="ans">Shared key: 2</p></div>
+
+<div class="wk tool full"><h3>Try it: unlimited Diffie–Hellman practice</h3>
+<p>Each press makes a new small-number question in one of the styles above (shared key, what gets sent, key from a received value, Eve's brute force, plain mod powers). Pick an answer to see the full working.</p>
+<button class="btn fill" id="dhNew" type="button">New question</button>
+<div id="dhOut" aria-live="polite"></div></div>
 
 <div class="wk"><h3>Caesar cipher with wrap-round</h3>
 <p class="q0">Encrypt ZEBRA with key 4, then break a cipher by frequency.</p>
@@ -1079,6 +1090,21 @@ const Q=[
 {s:'arch',q:'In a Caesar-ciphered message the most frequent letter is H. Assuming it stands for E, what shift was used to encrypt?',o:['+3','−3','+13','+7'],a:[0],e:'E moved forward three places to H.'},
 {s:'arch',q:'Select ALL properties of symmetric encryption.',m:1,o:['The same key encrypts and decrypts.','It is fast on large amounts of data.','It removes the key-distribution problem.','Each party has a public and a private key.','AES is an example.'],a:[0,1,4],e:'Sharing the key safely is exactly symmetric crypto\'s problem, which key exchange (or asymmetric crypto) solves.'},
 {s:'arch',q:'Diffie–Hellman with q = 13, g = 2. Alice\'s secret is 3 and Bob\'s is 5. What is the shared key? (Marked not assessed; practice papers still use it.)',o:['6','8','5','11'],a:[1],e:'Alice sends 2³ mod 13 = 8; Bob sends 2⁵ mod 13 = 6. Alice: 6³ = 216 mod 13 = 8. Bob: 8⁵ mod 13 = 8.'},
+{"s": "arch", "q": "Diffie–Hellman with q = 11, g = 2. Alice's secret is x = 4 and Bob's secret is y = 3. What is the shared key?", "o": ["4", "8", "5", "7"], "a": [0], "e": "Alice sends A = 2⁴ mod 11: 2¹ = 2; 2² = 2·2 = 4; 2³ = 4·2 = 8; 2⁴ = 8·2 = 16 ≡ 5 → A = 5. Bob sends B = 2³ mod 11: 2¹ = 2; 2² = 2·2 = 4; 2³ = 4·2 = 8 → B = 8. Alice computes B⁴ = 8⁴ mod 11: 8¹ = 8; 8² = 8·8 = 64 ≡ 9; 8³ = 9·8 = 72 ≡ 6; 8⁴ = 6·8 = 48 ≡ 4 → 4. Bob checks: A³ = 5³ mod 11: 5¹ = 5; 5² = 5·5 = 25 ≡ 3; 5³ = 3·5 = 15 ≡ 4 → 4. Key = 4. Traps: 5 and 8 are the public values; 7 is g^(x+y) (adding instead of multiplying the secrets)."},
+{"s": "arch", "q": "Diffie–Hellman with q = 17, g = 3. Alice's secret is x = 2 and Bob's secret is y = 5. What is the shared key?", "o": ["5", "11", "8", "9"], "a": [2], "e": "Alice sends A = 3² mod 17: 3¹ = 3; 3² = 3·3 = 9 → A = 9. Bob sends B = 3⁵ mod 17: 3¹ = 3; 3² = 3·3 = 9; 3³ = 9·3 = 27 ≡ 10; 3⁴ = 10·3 = 30 ≡ 13; 3⁵ = 13·3 = 39 ≡ 5 → B = 5. Alice computes B² = 5² mod 17: 5¹ = 5; 5² = 5·5 = 25 ≡ 8 → 8. Bob checks: A⁵ = 9⁵ mod 17: 9¹ = 9; 9² = 9·9 = 81 ≡ 13; 9³ = 13·9 = 117 ≡ 15; 9⁴ = 15·9 = 135 ≡ 16; 9⁵ = 16·9 = 144 ≡ 8 → 8. Key = 8. Traps: 9 and 5 are the public values; 11 is g^(x+y) (adding instead of multiplying the secrets)."},
+{"s": "arch", "q": "Diffie–Hellman with q = 19, g = 2. Alice's secret is x = 3 and Bob's secret is y = 4. What is the shared key?", "o": ["16", "8", "11", "14"], "a": [2], "e": "Alice sends A = 2³ mod 19: 2¹ = 2; 2² = 2·2 = 4; 2³ = 4·2 = 8 → A = 8. Bob sends B = 2⁴ mod 19: 2¹ = 2; 2² = 2·2 = 4; 2³ = 4·2 = 8; 2⁴ = 8·2 = 16 → B = 16. Alice computes B³ = 16³ mod 19: 16¹ = 16; 16² = 16·16 = 256 ≡ 9; 16³ = 9·16 = 144 ≡ 11 → 11. Bob checks: A⁴ = 8⁴ mod 19: 8¹ = 8; 8² = 8·8 = 64 ≡ 7; 8³ = 7·8 = 56 ≡ 18; 8⁴ = 18·8 = 144 ≡ 11 → 11. Key = 11. Traps: 8 and 16 are the public values; 14 is g^(x+y) (adding instead of multiplying the secrets)."},
+{"s": "arch", "q": "Diffie–Hellman with q = 23, g = 5. Alice picks the secret x = 3. What value does Alice send to Bob?", "o": ["10", "13", "125", "15"], "a": [0], "e": "Alice sends gˣ mod q = 5³ mod 23: 5¹ = 5; 5² = 5·5 = 25 ≡ 2; 5³ = 2·5 = 10 → 10. 125 is the value before reducing mod 23; 15 is g·x mod q, and 13 has the base and exponent swapped."},
+{"s": "arch", "q": "In Diffie–Hellman with q = 13, Bob receives A = 7 from Alice. Bob's secret is y = 4. What key does Bob compute?", "o": ["3", "11", "2", "9"], "a": [3], "e": "Bob does not need g here: key = A^y mod q = 7⁴ mod 13: 7¹ = 7; 7² = 7·7 = 49 ≡ 10; 7³ = 10·7 = 70 ≡ 5; 7⁴ = 5·7 = 35 ≡ 9 → 9. 2 is A·y mod q (multiplying, not raising to a power)."},
+{"s": "arch", "q": "Diffie–Hellman with q = 29, g = 2. Alice sent A = 3, Bob sent B = 6. Alice's secret is x = 5. What is the shared key?", "o": ["6", "4", "11", "18"], "a": [1], "e": "Alice raises what she received (B) to her own secret: 6⁵ mod 29: 6¹ = 6; 6² = 6·6 = 36 ≡ 7; 6³ = 7·6 = 42 ≡ 13; 6⁴ = 13·6 = 78 ≡ 20; 6⁵ = 20·6 = 120 ≡ 4 → 4. 11 is A⁵, using her own public value by mistake. Check: g^(xy) = 2³⁰ mod 29 = 4 (and y = 6 because 2⁶ = 64 ≡ 6)."},
+{"s": "arch", "q": "Eve sees q = 11, g = 2 and Alice's public value A = 9. Because the numbers are tiny she tries every x. Which secret x did Alice use (1 ≤ x ≤ 10)?", "o": ["7", "6", "5", "9"], "a": [1], "e": "List powers of 2 mod 11: 2¹ = 2; 2² = 2·2 = 4; 2³ = 4·2 = 8; 2⁴ = 8·2 = 16 ≡ 5; 2⁵ = 5·2 = 10; 2⁶ = 10·2 = 20 ≡ 9; 2⁷ = 9·2 = 18 ≡ 7; 2⁸ = 7·2 = 14 ≡ 3; 2⁹ = 3·2 = 6; 2¹⁰ = 6·2 = 12 ≡ 1. The first power giving 9 is 2⁶, so x = 6. With a real 2048-bit q this search is the discrete-log problem and is infeasible."},
+{"s": "arch", "q": "Continuing: q = 11, g = 2, Eve found Alice's secret x = 6 and sees Bob's B = 7. What shared key can Eve now compute?", "o": ["4", "9", "7", "8"], "a": [0], "e": "Anyone who knows x can do Alice's step: B⁶ mod 11 = 7¹ = 7; 7² = 7·7 = 49 ≡ 5; 7³ = 5·7 = 35 ≡ 2; 7⁴ = 2·7 = 14 ≡ 3; 7⁵ = 3·7 = 21 ≡ 10; 7⁶ = 10·7 = 70 ≡ 4 → 4. That is why x must stay secret and why q must be huge."},
+{"s": "arch", "q": "Diffie–Hellman with q = 17, g = 3. Bob sent B = 10. Which secret y (1 ≤ y ≤ 16) did Bob choose?", "o": ["4", "1", "10", "3"], "a": [3], "e": "Powers of 3 mod 17: 3¹ = 3; 3² = 3·3 = 9; 3³ = 9·3 = 27 ≡ 10. 3³ ≡ 10, so y = 3."},
+{"s": "arch", "q": "Warm-up for Diffie–Hellman arithmetic: what is 7³ mod 13?", "o": ["8", "5", "6", "7"], "a": [1], "e": "Multiply one factor at a time and reduce after every step so numbers stay small: 7¹ = 7; 7² = 7·7 = 49 ≡ 10; 7³ = 10·7 = 70 ≡ 5. Answer 5. (7³ = 343 = 13·26 + 5.)"},
+{"s": "arch", "q": "Warm-up for Diffie–Hellman arithmetic: what is 4⁵ mod 11?", "o": ["1", "4", "9", "2"], "a": [0], "e": "Multiply one factor at a time and reduce after every step so numbers stay small: 4¹ = 4; 4² = 4·4 = 16 ≡ 5; 4³ = 5·4 = 20 ≡ 9; 4⁴ = 9·4 = 36 ≡ 3; 4⁵ = 3·4 = 12 ≡ 1. Answer 1. (4⁵ = 1024 = 11·93 + 1.)"},
+{"s": "arch", "q": "Warm-up for Diffie–Hellman arithmetic: what is 6⁴ mod 7?", "o": ["1", "3", "2", "0"], "a": [0], "e": "Multiply one factor at a time and reduce after every step so numbers stay small: 6¹ = 6; 6² = 6·6 = 36 ≡ 1; 6³ = 1·6 = 6; 6⁴ = 6·6 = 36 ≡ 1. Answer 1. (6⁴ = 1296 = 7·185 + 1.)"},
+{"s": "arch", "q": "In Diffie–Hellman, select ALL values that travel across the network in the clear.", "o": ["q (the modulus)", "g (the generator)", "Alice's secret x", "A = gˣ mod q", "B = gʸ mod q", "The shared key"], "a": [0, 1, 3, 4], "e": "q, g, A and B are all public. x, y and the key never leave the two machines. Security rests on it being hard to get x from gˣ mod q (discrete log).", "m": 1},
+{"s": "arch", "q": "Alice and Bob run plain Diffie–Hellman. Mallory sits in the middle and swaps in her own values. Why does this work?", "o": ["Diffie–Hellman on its own does not authenticate who sent A and B", "Mallory can solve the discrete log for large q", "The shared key is sent in the clear", "g must be secret and Mallory learns it"], "a": [0], "e": "Mallory runs one exchange with Alice and another with Bob; each thinks it is talking to the other. The fix is authentication (e.g. certificates/signatures as in TLS), not a bigger q."},
+{"s": "arch", "q": "Alice and Bob finish the exchange but end up with different keys. Which mistake would cause that?", "o": ["Alice raised her own public value A to x instead of Bob's B", "Both used the same g", "q is prime", "They both reduced mod 11 after each step"], "a": [0], "e": "Each side must raise the OTHER party's public value to its own secret: Alice uses Bˣ, Bob uses Aʸ. Reducing mod q at every step is allowed and gives the same answer."},
 {s:'arch',q:'What is the main job of the server\'s certificate in a TLS handshake?',o:['To encrypt the application data','To authenticate the server and give the client its public key','To generate the session key','To compress the payload'],a:[1],e:'The data itself is encrypted with symmetric keys agreed during the handshake.'},
 {s:'arch',q:'In the OAuth 2.0 authorisation-code flow, what does the client app send to the token endpoint to get an access token?',o:['The user\'s password','The short-lived authorisation code from the redirect, plus its client_id and client_secret','The resource server\'s public key','A signed copy of the user\'s profile'],a:[1],e:'The user signs in at the authorisation server; the app only ever sees the code and then the token.'},
 {s:'arch',q:'Select ALL Set-Cookie attributes that improve the security of a session cookie.',m:1,o:['HttpOnly','Secure','SameSite=Strict','Path=/','Domain=.example.com'],a:[0,1,2],e:'HttpOnly blocks script access, Secure keeps it to HTTPS, SameSite stops cross-site sending. Path and Domain only change scope (Domain broadens it).'},
@@ -1542,6 +1568,36 @@ bM.addEventListener('change',b64);bI.addEventListener('input',b64);b64();
 document.querySelectorAll('.wk pre').forEach(e=>{if(/\S {2,}\S/.test(e.textContent)||/^ {2,}\S/m.test(e.textContent)){e.classList.add('tbl');const h=document.createElement('div');h.className='swipe';h.textContent='↔ Swipe the box sideways to see the rest';e.after(h)}});
 function swipeHints(){document.querySelectorAll('pre.tbl').forEach(e=>{const h=e.nextElementSibling;if(h&&h.classList.contains('swipe'))h.classList.toggle('on',e.scrollWidth>e.clientWidth+1)})}
 addEventListener('resize',swipeHints);setTimeout(swipeHints,0);
+(function(){
+const P=[11,13,17,19,23,29,31],SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sp=n=>String(n).split('').map(d=>SUP[d]).join('');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[Math.floor(Math.random()*a.length)];
+const pw=(b,e,q)=>{let v=1;for(let i=0;i<e;i++)v=v*b%q;return v};
+const ch=(b,e,q)=>{const out=[];let v=1;for(let i=1;i<=e;i++){const raw=v*(b%q);const nv=raw%q;out.push(i===1?`${b}¹ ${b<q?'=':'≡'} ${b%q}`:`${b}${sp(i)} = ${v}·${b%q} = ${raw}${raw!==nv?' ≡ '+nv:''}`);v=nv}return out};
+const li=a=>'<ol class="steps">'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+function make(){
+ const q=pk(P);let g=R(2,6);const x=R(2,6),y=R(2,6);const A=pw(g,x,q),B=pw(g,y,q),K=pw(g,x*y,q);
+ const t=R(0,4);let Q,ans,wrong,steps;
+ if(t===0){Q=`q = ${q}, g = ${g}. Alice's secret x = ${x}, Bob's secret y = ${y}. What is the shared key?`;ans=K;wrong=[A,B,pw(g,x+y,q),(A*B)%q];
+  steps=[`Alice sends A = ${g}${sp(x)} mod ${q}: `+ch(g,x,q).join('; ')+` → <b>${A}</b>`,`Bob sends B = ${g}${sp(y)} mod ${q}: `+ch(g,y,q).join('; ')+` → <b>${B}</b>`,`Alice: B${sp(x)} = ${B}${sp(x)} mod ${q}: `+ch(B,x,q).join('; ')+` → <b>${K}</b>`,`Bob checks: A${sp(y)} = ${A}${sp(y)} mod ${q}: `+ch(A,y,q).join('; ')+` → <b>${K}</b>`]}
+ else if(t===1){Q=`q = ${q}, g = ${g}. Bob's secret is y = ${y}. What does Bob send to Alice?`;ans=B;wrong=[(g*y)%q,pw(y,g,q),g**y,(B+1)%q];
+  steps=[`Bob sends gʸ mod q = ${g}${sp(y)} mod ${q}: `+ch(g,y,q).join('; ')+` → <b>${B}</b>`,`Not g·y (${(g*y)%q}), not y${sp(g)} (${pw(y,g,q)}), and remember to reduce: ${g**y} is the unreduced number.`]}
+ else if(t===2){Q=`q = ${q}. Alice receives B = ${B} from Bob. Her secret is x = ${x}. What key does she compute?`;ans=K;wrong=[(B*x)%q,pw(B,x+1,q),B,A];
+  steps=[`Key = B${sp(x)} mod ${q} = ${B}${sp(x)} mod ${q}: `+ch(B,x,q).join('; ')+` → <b>${K}</b>`,`g is not needed for this step. ${(B*x)%q} would be B·x mod q.`]}
+ else if(t===3){let xs=[];for(let i=1;i<q;i++)if(pw(g,i,q)===A)xs.push(i);const xx=xs[0];
+  Q=`Eve sees q = ${q}, g = ${g}, A = ${A}. Find the smallest x (≥ 1) with ${g}ˣ mod ${q} = ${A}.`;ans=xx;wrong=[xx+1,xx>1?xx-1:xx+2,A,xx+2];
+  steps=[`Try x = 1, 2, 3, …: `+ch(g,xx,q).join('; '),`First match at x = <b>${xx}</b>. With a huge q this search is the discrete-log problem.`]}
+ else {const b=R(2,12),e=R(3,6);ans=pw(b,e,q);Q=`What is ${b}${sp(e)} mod ${q}?`;wrong=[(b*e)%q,pw(b,e-1,q),(ans+1)%q,b**e%(q+1)];
+  steps=['Multiply and reduce after every step: '+ch(b,e,q).join('; ')+` → <b>${ans}</b>`,`Check: ${b}${sp(e)} = ${b**e} = ${q}·${Math.floor(b**e/q)} + ${(b**e)%q}.`]}
+ const o=[ans];for(const w of wrong){if(!o.includes(w))o.push(w);if(o.length===4)break}
+ let k=0;while(o.length<4){const c=(ans+(++k)*3)%q;if(!o.includes(c))o.push(c)}
+ o.sort(()=>Math.random()-.5);return {Q,ans,o,steps};
+}
+const out=document.getElementById('dhOut'),btn=document.getElementById('dhNew');if(!out)return;
+function show(){const m=make();out.innerHTML=`<p class="dhq">${m.Q}</p><div class="dhopts">${m.o.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><div class="dhw"></div>`;
+ out.querySelectorAll('.dhopts button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v===m.ans;out.querySelectorAll('.dhopts button').forEach(z=>{z.disabled=true;if(+z.dataset.v===m.ans)z.classList.add('ok')});if(!ok)b.classList.add('no');
+  out.querySelector('.dhw').innerHTML=`<p class="dhv">${ok?'Right.':'Not quite.'} Answer: ${m.ans}</p>`+li(m.steps)})}
+btn.onclick=show;show();
+})();
 const KEYS=[
 {t:'Mock exam (1 December)',rows:[
 ['Q1','F. 13566','SYN uses 13564, FIN uses 13565, so the final ACK (after the server\'s FIN) carries seq 13566. See the trace in the Transport notes.'],
